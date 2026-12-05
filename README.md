@@ -13,7 +13,6 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 | `results/applications/nicu/routput/` | Imported application reference caches and estimation outputs |
 | `results/applications/nicu/figures/` | Application figures |
 | `scripts/` | Dependency installation |
-| `docs/` | Source provenance and reorganization notes |
 
 **Run all commands from the repository root**, the directory containing this README. The shared `utils/project_paths.R` helper resolves paths from that directory. `NICU_DATA`, `NICU_OUTDIR`, `NICU_PARTDIR`, and `NICU_FIGDIR` can override application defaults.
 
