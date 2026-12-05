@@ -1,6 +1,6 @@
 # Nonparametric LIV replication
 
-Code for *Nonparametric Estimation of Local Treatment Effects with Continuous Instruments*, organized by the R2 manuscript sections.
+Code for *Nonparametric Estimation of Local Treatment Effects with Continuous Instruments*.
 
 ## Repository layout
 
@@ -71,9 +71,5 @@ The confidential application data are intentionally excluded. Two additional ass
 - `results/applications/nicu/routput/Bounds-Est.RData`.
 
 The synthetic-data generator needs access to the confidential input, so it cannot replace distributing the synthetic CSV to readers. The combined MCC/bounds reporting script and the preview script still require the missing bounds cache. Existing reference caches support the other reporting scripts; synthetic estimates are illustrative and do not reproduce the paper's empirical numbers.
-
-## Provenance and scope
-
-The renamed supplementary S5.1 simulation and the retained legacy scripts come from [Continuous-IV at commit f3f21bfb3740a8a9cf28d0c97341b7a955152ec8](https://github.com/Tiger-ZhenghaoZeng/Continuous-IV/tree/f3f21bfb3740a8a9cf28d0c97341b7a955152ec8). The remaining simulations and application files come from the supplied R2 scripts and application bundle.
 
 This reorganization preserves all previously tracked application files, including cached results and figure PDFs. Statistical implementations, simulation settings, and existing metric rules are retained. It updates source/output paths and figure filenames and repairs the supplementary S5.1 plot's previously undefined results object. Utility consolidation and substantive estimator corrections remain separate tasks.
