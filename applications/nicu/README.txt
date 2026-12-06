@@ -100,7 +100,6 @@ LAYOUT
     README.txt              This file
 
     utils/utils.R                            Active utilities shared with the simulations
-    applications/nicu/functions/              Original utility copies, retained as references
     applications/nicu/estimation/             The estimation pipeline
         common.R                Shared configuration and data preparation
         nicu-cv.R               One element of the bandwidth cross-validation
@@ -141,11 +140,11 @@ folds, bandwidths and return values:
     drc, comp_class           Dose response and maximal complier class
     cdf_threshold             F_T(z) under the latent threshold model
 
-The three files in applications/nicu/functions/ are retained unchanged as
-historical references. Active drivers do not source them. The central selection
-uses the main application's correct derivative and the identical active drc()
-used by the original complier-class and threshold analyses; it omits the unused,
-erroneous duplicate derivative from complier-class-utils.R.
+The superseded application utility copies have been removed; their earlier
+versions remain in Git history. The central selection uses the main application's
+correct derivative and the identical active drc() used by the original
+complier-class and threshold analyses. The unused erroneous duplicate derivative
+is omitted.
 
 The drivers call the estimators directly rather than through npliv_lp and
 npliv_smooth, so that the numerator and denominator can run as separate jobs;

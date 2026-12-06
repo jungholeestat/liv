@@ -1084,11 +1084,11 @@ liv_utils <- local({
 
   application <- quote({
     ######## Application functions: preserved baseline implementations ########
-    # Source: applications/nicu/functions/utils.R, plus threshold-utils.R.
+    # Original application definitions are recorded at the source reference commit above.
     # Shared kernels and the universal ranger prediction method are supplied by utils.R.
     # epsilon and NICU_SL_LIB are initialized when liv_utils("application") is requested.
     # Function formals and bodies below are preserved; the unused erroneous duplicate
-    # dctseff from complier-class-utils.R is deliberately omitted.
+    # derivative from the old complier-class copy is deliberately omitted.
 
     .nicu_threads <- function() {
       n <- suppressWarnings(as.integer(Sys.getenv("LSB_DJOB_NUMPROC", "1")))

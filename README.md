@@ -8,7 +8,7 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 |---|---|
 | `utils/` | Shared estimators, dependency installation, filesystem paths, and reference scripts |
 | `simulations/` | The four simulation entry points |
-| `applications/nicu/` | NICU estimation, reporting, application-specific functions, and input-data instructions |
+| `applications/nicu/` | NICU estimation, reporting, configuration, and input-data instructions |
 | `results/simulations/` | Simulation outputs, created by each driver |
 | `results/applications/nicu/routput/` | Imported application reference caches and estimation outputs |
 | `results/applications/nicu/figures/` | Application figures |
@@ -29,7 +29,7 @@ Re-estimating the application bounds also requires the separately installed, lic
 
 All four simulation drivers and the NICU estimation drivers load `utils/utils.R` and select their study with `use_liv_utils()`. The study selection preserves the original calculations and defaults. See [utils/README.md](utils/README.md) for the selectors and validation scope.
 
-The previous simulation utility files and the three files under `applications/nicu/functions/` are retained as references. The active drivers no longer source those copies.
+The superseded simulation and application utility copies have been removed. Their earlier versions remain available in Git history.
 
 ## Simulations
 

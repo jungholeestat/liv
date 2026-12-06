@@ -2,7 +2,7 @@ source("utils/project_paths.R")
 
 ## common.R -- shared configuration and data prep for the NICU LIV analysis.
 ## Sourced by nicu-cv.R, nicu-est.R, nicu-comp-class.R and the combine-*.R scripts.
-## Does NOT source applications/nicu/functions/ -- the drivers must set NICU_EPS first.
+## The drivers set NICU_EPS before selecting the shared application utilities.
 
 ## The two density-truncation values estimated.
 NICU_EPS_GRID <- c(0.05, 0.02)

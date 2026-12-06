@@ -28,8 +28,7 @@ For the application, set `NICU_EPS` before calling `use_liv_utils("application")
 
 - `install_dependencies.R` installs the packages used by the active workflows. Run `Rscript utils/install_dependencies.R` from the repository root.
 - `project_paths.R` remains the active repository/results path helper.
-- `simu1_main_S7_utils.R`, `simu2_supp_S51_utils.R` and `simu34_utils.R` are retained original references; the active simulation drivers no longer source them.
-- The three files under `applications/nicu/functions/` are retained original references; the active application drivers no longer source them. Their active `drc()`, `comp_class()` and `cdf_threshold()` calculations are included in the shared utility. The main application's derivative implementation is retained rather than the unused, incorrectly scaled complier-file derivative copy. The main application's `npliv_lp()` return format is retained; the unused alternate complier-file wrapper is not a separate API.
+- The superseded simulation and application utility copies have been removed; their earlier versions remain available in Git history. The active `drc()`, `comp_class()` and `cdf_threshold()` calculations are included in the shared utility. The main application's derivative implementation and `npliv_lp()` return format are retained rather than the unused alternate implementations.
 - `legacy/bandwidth.R` and `legacy/iv_bound_mte.R` preserve exploratory examples and are not active workflow dependencies. The bandwidth example references an unavailable `utils_updates.R`; the bounds template requires user-supplied data. The application's separate density and bounds analyses remain separate scripts.
 
 ## Validation scope

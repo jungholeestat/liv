@@ -30,7 +30,7 @@
 mkdir -p results/applications/nicu/log results/applications/nicu/parts results/applications/nicu/routput
 
 # Keep BLAS/OpenMP single-threaded so they do not oversubscribe against ranger
-# (which is pinned to LSB_DJOB_NUMPROC inside applications/nicu/functions/utils.R).
+# (which is pinned to LSB_DJOB_NUMPROC inside the application selection of utils/utils.R).
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
