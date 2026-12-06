@@ -1,22 +1,3 @@
-# Common utilities for the R2 simulations and NICU application.
-# Results-preserving revision: original calculations and defaults are retained.
-# Standalone file: no other utility scripts are sourced at runtime.
-#
-# Load one study's original function names:
-#   source("utils/utils.R")
-#   use_liv_utils("simu1_main_S7")
-# Or keep the functions separate:
-#   u <- liv_utils("simu1_main_S7")
-#   u$simulate_data(...)
-#
-# Studies: simu1_main_S7, simu2_supp_S51, simu3_supp_S521,
-#          simu4_supp_S522, application.
-# Select the same study on each PSOCK worker. Keep S5.1's original FORK setup.
-# Simulation settings, true.out, pilot policies, trimming and reporting remain
-# in the study drivers. Application NICU_* settings are read when selected.
-#
-# Source reference: jungholeestat/liv, ba3ec43804fb9df82d1979ef7ff9565a3acf2888.
-# See utils/README.md for loading instructions and validation scope.
 
 liv_utils <- local({
 
