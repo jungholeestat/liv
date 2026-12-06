@@ -6,7 +6,7 @@ nicu_figdir <- Sys.getenv("NICU_FIGDIR", liv_results("applications", "nicu", "fi
 ## Report the threshold-CDF diagnostic saved by nicu-threshold.R: the share of
 ## the population whose latent threshold exceeds an excess travel time of 30.
 ##
-## Usage:  Rscript applications/nicu/main/Summarize-Threshold.R [path/to/cdf-threshold.rds]
+## Usage:  Rscript application/main/Summarize-Threshold.R [path/to/cdf-threshold.rds]
 ##         (defaults to results/applications/nicu/routput/cdf-threshold.rds, relative to the repository root)
 
 args <- commandArgs(TRUE)

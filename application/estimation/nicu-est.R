@@ -16,7 +16,7 @@
 ## the order in which they are run.
 ## =============================================================================
 t0 <- Sys.time()
-source("applications/nicu/estimation/common.R")
+source("application/estimation/common.R")
 cfg <- nicu_cfg()
 stopifnot(cfg$method %in% c("lp", "smooth"))
 i <- cfg$idx

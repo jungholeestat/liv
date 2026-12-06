@@ -2,7 +2,7 @@
 ## numerator/denominator parts.   Rscript combine-comp-class.R
 ##   [1,1] complier-class proportion   [1,2] effect within that class
 ##   [2,*] the corresponding standard errors
-source("applications/nicu/estimation/common.R")
+source("application/estimation/common.R")
 cfg <- nicu_cfg()
 
 ## Fail closed: a partial run must not look like a complete one to `set -e`, to a
@@ -19,7 +19,7 @@ cc_one <- function(cfg, tag) {
   list(numer = readRDS(fs[1]), denom = readRDS(fs[2]))
 }
 
-## The headline epsilon is written under the plain filename applications/nicu/main/ loads.
+## The headline epsilon is written under the plain filename application/main/ loads.
 out_sfx <- function(eps) if (isTRUE(all.equal(eps, NICU_EPS_MAIN))) "" else paste0("-", eps_tag(eps))
 
 for (eps in NICU_EPS_GRID) {

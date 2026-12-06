@@ -2,7 +2,7 @@
 ## =============================================================================
 ## Estimates F_T(z) = P(T <= z) at z = 30 under the latent threshold model, and
 ## reports P(T > 30) = 1 - F_T(30).  Writes results/applications/nicu/routput/cdf-threshold.rds, which
-## applications/nicu/main/Summarize-Threshold.R reads.
+## application/main/Summarize-Threshold.R reads.
 ##
 ## Single job, not an array: the estimator is one drc() call.  At the full sample
 ## size it takes roughly 80-90 minutes on 8 threads.
@@ -10,7 +10,7 @@
 ##     Rscript nicu-threshold.R          # or: bsub < threshold.sh
 ## =============================================================================
 t0 <- Sys.time()
-source("applications/nicu/estimation/common.R")
+source("application/estimation/common.R")
 cfg <- nicu_cfg()
 
 Sys.setenv(NICU_EPS = format(NICU_EPS_MAIN, scientific = FALSE))

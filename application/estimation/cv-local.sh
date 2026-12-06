@@ -35,7 +35,7 @@ export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 
-export NICU_DATA="${NICU_DATA:-applications/nicu/data/pa_data_overall.csv}"
+export NICU_DATA="${NICU_DATA:-application/data/pa_data_overall.csv}"
 export NICU_NSUB=0          # 0 = full data; e.g. 5000 for a test run
 export NICU_CHUNK=4000      # test rows per mu-prediction chunk (memory knob)
 export NICU_ABLOCK=2000     # a.out columns held at once by smooth_est (memory knob)
@@ -60,5 +60,5 @@ module load R/4.4
 # binding constraint; lower it if the queue's slot cap is.
 export NICU_HCHUNKS=8
 export NICU_METHOD=lp
-Rscript applications/nicu/estimation/nicu-cv.R
+Rscript application/estimation/nicu-cv.R
 

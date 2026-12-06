@@ -7,7 +7,7 @@
 ## sits on the grid; the two LIV curves; and the maximal complier class.  Exits
 ## non-zero if anything expected is missing, non-finite, or out of range.
 ## =============================================================================
-source("applications/nicu/estimation/common.R")
+source("application/estimation/common.R")
 root <- if (length(commandArgs(TRUE))) commandArgs(TRUE)[1] else nicu_cfg()$outdir
 problems <- character(0)
 note <- function(...) problems <<- c(problems, sprintf(...))
@@ -67,7 +67,7 @@ for (eps in NICU_EPS_GRID) {
   if (abs(r[1,1]) > 1) note("complier proportion at %s is %.1f%% -- outside [0,100]", lab(eps), 100*r[1,1])
 }
 
-## ---- 4. auxiliary results the applications/nicu/main/ scripts also need ----------------------
+## ---- 4. auxiliary results the application/main/ scripts also need ----------------------
 hr("4. BOUNDS, DENSITIES AND THRESHOLD")
 for (f in c("Bounds-Est.RData", "cdenz.RData", "mdenz.RData")) {
   p <- file.path(root, f)

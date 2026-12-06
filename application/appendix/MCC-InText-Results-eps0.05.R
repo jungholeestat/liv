@@ -2,7 +2,7 @@
 ## density-truncation value epsilon = 0.05.  Run from the repository root.
 ##
 ## The ivmte bounds are not repeated here: they do not depend on epsilon, so the
-## value in applications/nicu/main/MCC-Bounds-InText-Results.R applies to both.
+## value in application/main/MCC-Bounds-InText-Results.R applies to both.
 
 rm(list = ls())
 source("utils/project_paths.R")
@@ -11,7 +11,7 @@ nicu_figdir <- Sys.getenv("NICU_FIGDIR", liv_results("applications", "nicu", "fi
 
 load(file.path(nicu_outdir, "complier-class-out-eps0.05.RData"))
 
-## Same sign convention as applications/nicu/main/MCC-Bounds-InText-Results.R: multiply by -1 so
+## Same sign convention as application/main/MCC-Bounds-InText-Results.R: multiply by -1 so
 ## the class size is a positive proportion and the effect is fewer deaths per
 ## 1,000 births with high-level delivery.
 prop <- res_complier[, "proportion"]; prop["est"] <- -prop["est"]   # flip the sign of the

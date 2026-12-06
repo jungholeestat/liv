@@ -2,7 +2,7 @@
 ## make_synthetic_data.R
 ##
 ## Generates a fully-synthetic stand-in for the confidential Pennsylvania
-## birth-records file (applications/nicu/data/pa_data_overall.csv) used by the NICU application
+## birth-records file (application/data/pa_data_overall.csv) used by the NICU application
 ## in Zeng, Levis, Lee, Kennedy, and Keele, "Nonparametric Estimation of Local
 ## Treatment Effects with Continuous Instruments" (JRSSB-R1).
 ##
@@ -19,10 +19,10 @@
 ##     paper's qualitative findings (downward LIV curve, large complier class,
 ##     protective effect of high-level NICU), NOT the exact estimates.
 ##
-## Output: applications/nicu/data/pa_data_overall_synthetic.csv
+## Output: application/data/pa_data_overall_synthetic.csv
 ##
 ## To use the synthetic file with the estimation scripts, set NICU_DATA to
-## applications/nicu/data/pa_data_overall_synthetic.csv. This script never
+## application/data/pa_data_overall_synthetic.csv. This script never
 ## overwrites the real file.
 ################################################################################
 
@@ -32,10 +32,10 @@ set.seed(20240610)
 
 ## Run from the repository root; paths are resolved through utils/project_paths.R.
 ## Both the estimation pipeline and this generator default to the confidential
-## CSV at applications/nicu/data/pa_data_overall.csv. Override the generator
+## CSV at application/data/pa_data_overall.csv. Override the generator
 ## input using NICU_REAL_CSV; estimation uses NICU_DATA.
-in_path  <- Sys.getenv("NICU_REAL_CSV", liv_path("applications", "nicu", "data", "pa_data_overall.csv"))
-out_path <- liv_path("applications", "nicu", "data", "pa_data_overall_synthetic.csv")
+in_path  <- Sys.getenv("NICU_REAL_CSV", liv_path("application", "data", "pa_data_overall.csv"))
+out_path <- liv_path("application", "data", "pa_data_overall_synthetic.csv")
 
 ## Refuse to write over the input under any circumstances.  The real file is
 ## confidential and irreplaceable; a mistyped path must fail, not overwrite.

@@ -35,7 +35,7 @@ export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 
-export NICU_DATA="${NICU_DATA:-applications/nicu/data/pa_data_overall.csv}"
+export NICU_DATA="${NICU_DATA:-application/data/pa_data_overall.csv}"
 export NICU_NSUB=0          # 0 = full data
 export NICU_CHUNK=4000      # test rows per mu-prediction chunk (memory knob)
 export NICU_SEED=234343
@@ -44,5 +44,5 @@ export NICU_SEED=234343
 module load R/4.4
 
 # One drc() call at the full sample size: roughly 80-90 minutes on 8 threads.
-Rscript applications/nicu/estimation/nicu-threshold.R
+Rscript application/estimation/nicu-threshold.R
 

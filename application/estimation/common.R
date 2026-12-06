@@ -7,7 +7,7 @@ source("utils/project_paths.R")
 ## The two density-truncation values estimated.
 NICU_EPS_GRID <- c(0.05, 0.02)
 ## The value reported in the main text.  Its outputs are written under the plain
-## filenames that applications/nicu/main/ loads; the other value is suffixed and goes to the
+## filenames that application/main/ loads; the other value is suffixed and goes to the
 ## appendix scripts.
 NICU_EPS_MAIN <- as.numeric(Sys.getenv("NICU_EPS_MAIN", "0.02"))
 stopifnot(NICU_EPS_MAIN %in% NICU_EPS_GRID)
@@ -73,7 +73,7 @@ nicu_cfg <- function() {
   idx <- suppressWarnings(as.integer(Sys.getenv("LSB_JOBINDEX", "1")))
   if (is.na(idx) || idx < 1L) idx <- 1L
   list(
-    data    = Sys.getenv("NICU_DATA", liv_path("applications", "nicu", "data", "pa_data_overall.csv")),
+    data    = Sys.getenv("NICU_DATA", liv_path("application", "data", "pa_data_overall.csv")),
     nsub    = as.integer(Sys.getenv("NICU_NSUB", "0")),
     seed    = as.integer(Sys.getenv("NICU_SEED", "234343")),
     outdir  = Sys.getenv("NICU_OUTDIR", liv_results("applications", "nicu", "routput")),

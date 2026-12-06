@@ -20,7 +20,7 @@
 ##   LSB_JOBINDEX runs 1..NICU_CV_N = 2 (epsilon) x 2 (y, a) x NICU_HCHUNKS.
 ## =============================================================================
 t0 <- Sys.time()
-source("applications/nicu/estimation/common.R")
+source("application/estimation/common.R")
 cfg <- nicu_cfg()
 
 stopifnot(cfg$method %in% c("lp", "smooth"))

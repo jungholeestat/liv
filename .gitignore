@@ -1,6 +1,6 @@
 # Local confidential inputs and temporary files.
-/applications/nicu/data/pa_data_overall.csv
-/applications/nicu/pa_data_overall.csv
+/application/data/pa_data_overall.csv
+/application/pa_data_overall.csv
 .Rhistory
 .RData
 

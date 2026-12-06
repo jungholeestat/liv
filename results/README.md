@@ -8,6 +8,6 @@ Imported application reference files retain their original filenames under:
 - `results/applications/nicu/figures/`: the supplied figure PDFs and newly generated application figures.
 - `results/applications/nicu/parts/`: intermediate estimation jobs, created when needed.
 
-All application files currently in the repository were preserved during reorganization. The original import still lacks `data/pa_data_overall_synthetic.csv` and `routput/Bounds-Est.RData`; moving the files did not supply these missing assets. Their intended locations are `applications/nicu/data/pa_data_overall_synthetic.csv` and `results/applications/nicu/routput/Bounds-Est.RData`.
+All application files currently in the repository were preserved during reorganization. The original import still lacks `data/pa_data_overall_synthetic.csv` and `routput/Bounds-Est.RData`; moving the files did not supply these missing assets. Their intended locations are `application/data/pa_data_overall_synthetic.csv` and `results/applications/nicu/routput/Bounds-Est.RData`.
 
 Use `NICU_OUTDIR`, `NICU_PARTDIR`, and `NICU_FIGDIR` to direct an application run to separate output directories. Keep synthetic or experimental runs separate from the imported reference results.

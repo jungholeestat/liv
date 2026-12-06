@@ -3,8 +3,8 @@
 ## n x |z.out| influence-function matrices); run it as a job, not on the login
 ## node, if |z.out| is large:   Rscript combine-est.R
 ##
-## Writes the objects the scripts in applications/nicu/main/ consume.
-source("applications/nicu/estimation/common.R")
+## Writes the objects the scripts in application/main/ consume.
+source("application/estimation/common.R")
 cfg <- nicu_cfg()
 
 ## Fail closed: a partial run must not look like a complete one to `set -e`, to a
@@ -32,7 +32,7 @@ rd <- function(meth, tag, part) {
 }
 
 ## The headline epsilon is written under the plain filename the reporting scripts
-## in applications/nicu/main/ load; the other is suffixed and used by the appendix scripts.
+## in application/main/ load; the other is suffixed and used by the appendix scripts.
 out_sfx <- function(eps) if (isTRUE(all.equal(eps, NICU_EPS_MAIN))) "" else paste0("-", eps_tag(eps))
 
 for (eps in NICU_EPS_GRID) {

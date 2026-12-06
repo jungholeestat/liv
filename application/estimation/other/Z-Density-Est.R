@@ -9,7 +9,7 @@ liv_ensure_dir(nicu_outdir)
 
 set.seed(234343)
   	
-data <- read.csv(Sys.getenv("NICU_DATA", liv_path("applications", "nicu", "data", "pa_data_overall.csv")))
+data <- read.csv(Sys.getenv("NICU_DATA", liv_path("application", "data", "pa_data_overall.csv")))
 
 data$lowlev <- as.numeric(!data$high.level.NICU.overall)
 n <- dim(data)[1]; 

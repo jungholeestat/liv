@@ -5,13 +5,13 @@ REPLICATION FILES: NICU APPLICATION
 
 REPOSITORY PATHS
 All commands below run from the repository root. Application source is under
-applications/nicu/. Cached and generated outputs are under
+application/. Cached and generated outputs are under
 results/applications/nicu/{routput,figures,parts,log}/. The shared helper
 utils/project_paths.R resolves these paths; statistical calculations are unchanged.
 
 IMPORT STATUS
 The supplied synthetic CSV and Bounds-Est.RData cache are still pending import.
-Their intended paths are applications/nicu/data/pa_data_overall_synthetic.csv and
+Their intended paths are application/data/pa_data_overall_synthetic.csv and
 results/applications/nicu/routput/Bounds-Est.RData. The synthetic generator itself
 requires confidential input data, so it cannot replace distribution of the CSV.
 
@@ -49,20 +49,20 @@ filename and the appendix value carries a suffix:
     results/applications/nicu/routput/nicu-liv-output-lp.RData            epsilon = 0.02   (main text)
     results/applications/nicu/routput/nicu-liv-output-lp-eps0.05.RData    epsilon = 0.05   (appendix)
 
-which value is the main-text one is set once, by NICU_EPS_MAIN in applications/nicu/estimation/common.R.
+which value is the main-text one is set once, by NICU_EPS_MAIN in application/estimation/common.R.
 
 --------------------------------------------------------------------------------
 DATA
 --------------------------------------------------------------------------------
 
 The confidential pa_data_overall.csv is NOT redistributed here. Estimation
-defaults to applications/nicu/data/pa_data_overall.csv; override with NICU_DATA. The dataset is from Lorch et al. (2012) and
+defaults to application/data/pa_data_overall.csv; override with NICU_DATA. The dataset is from Lorch et al. (2012) and
 is governed by the Pennsylvania birth-records data use agreement.
 
-The fully SYNTHETIC stand-in, applications/nicu/data/pa_data_overall_synthetic.csv,
+The fully SYNTHETIC stand-in, application/data/pa_data_overall_synthetic.csv,
 is pending import. Once supplied, it can exercise the pipeline without the
 confidential data. It is produced
-by applications/nicu/data/make_synthetic_data.R (base R, no extra packages), run once locally
+by application/data/make_synthetic_data.R (base R, no extra packages), run once locally
 against the real file. It shares the exact 121-column schema, names, order and
 types, so the position-based covariate selection is unchanged; the generator
 asserts this before writing. Continuous covariates are drawn from a Gaussian
@@ -74,9 +74,9 @@ The synthetic outcome is built from the paper's INSTRUMENTED finding rather than
 the confounded raw association, so results computed on it match the paper
 QUALITATIVELY ONLY. They are illustrative and are not the reported estimates.
 
-To use the synthetic file, set NICU_DATA=applications/nicu/data/pa_data_overall_synthetic.csv.
+To use the synthetic file, set NICU_DATA=application/data/pa_data_overall_synthetic.csv.
 All estimation scripts, including bounds and density estimation, honor NICU_DATA.
-The synthetic generator reads the original file from applications/nicu/data/pa_data_overall.csv
+The synthetic generator reads the original file from application/data/pa_data_overall.csv
 (override with NICU_REAL_CSV) and refuses to overwrite its input.
 
 ON DISCLOSURE RISK. The generator verifies that no synthetic row is an exact
@@ -100,7 +100,7 @@ LAYOUT
     README.txt              This file
 
     utils/utils.R                            Active utilities shared with the simulations
-    applications/nicu/estimation/             The estimation pipeline
+    application/estimation/             The estimation pipeline
         common.R                Shared configuration and data preparation
         nicu-cv.R               One element of the bandwidth cross-validation
         nicu-est.R              One element of the LIV estimation
@@ -110,9 +110,9 @@ LAYOUT
         *.sh                    LSF submit scripts for each stage
         preview-results.R       Read back and check a completed set of results
         other/                  Bounds and density estimation
-    applications/nicu/main/                   Main-text figures and in-text numbers
-    applications/nicu/appendix/               Appendix figures
-    applications/nicu/data/                   Synthetic data and its generator
+    application/main/                   Main-text figures and in-text numbers
+    application/appendix/               Appendix figures
+    application/data/                   Synthetic data and its generator
     results/applications/nicu/routput/  Cached output; stored outside the source folder
 
 Every script is run FROM THE REPOSITORY ROOT, not from the directory it lives
@@ -164,12 +164,12 @@ Each stage is an array of independent elements. LSB_JOBINDEX selects the
 element, and defaults to 1, so every driver also runs standalone without a
 scheduler:
 
-    LSB_JOBINDEX=3 NICU_METHOD=lp Rscript applications/nicu/estimation/nicu-est.R
+    LSB_JOBINDEX=3 NICU_METHOD=lp Rscript application/estimation/nicu-est.R
 
 Configuration is by environment variable. The submit scripts set them; the
 defaults in common.R are the values used for the reported results.
 
-    NICU_DATA     path to the CSV                        (applications/nicu/data/pa_data_overall.csv)
+    NICU_DATA     path to the CSV                        (application/data/pa_data_overall.csv)
     NICU_NSUB     subsample size, 0 = full data          (0)
     NICU_SEED     random seed                            (234343)
     NICU_OUTDIR   where combined results are written     (results/applications/nicu/routput)
@@ -182,9 +182,9 @@ defaults in common.R are the values used for the reported results.
 Stage 1: bandwidth cross-validation -- OPTIONAL
 --------------------------------------------------------------------------------
 
-    bsub < applications/nicu/estimation/cv-local.sh          32 elements
-    bsub < applications/nicu/estimation/cv-smooth.sh         32 elements
-    Rscript applications/nicu/estimation/combine-cv.R
+    bsub < application/estimation/cv-local.sh          32 elements
+    bsub < application/estimation/cv-smooth.sh         32 elements
+    Rscript application/estimation/combine-cv.R
 
 Sweeps 21 bandwidths spanning 0.1 to 30 minutes for each of two variables, two
 truncation values and two estimators. Writes eight risk curves to results/applications/nicu/routput/.
@@ -198,9 +198,9 @@ be examined without re-running it.
 Stage 2: LIV estimation
 --------------------------------------------------------------------------------
 
-    bsub < applications/nicu/estimation/est-local.sh         4 elements: 2 epsilon x {numerator, denominator}
-    bsub < applications/nicu/estimation/est-smooth.sh        4 elements
-    Rscript applications/nicu/estimation/combine-est.R
+    bsub < application/estimation/est-local.sh         4 elements: 2 epsilon x {numerator, denominator}
+    bsub < application/estimation/est-smooth.sh        4 elements
+    Rscript application/estimation/combine-est.R
 
 Writes nicu-liv-output-lp*.RData and nicu-liv-output-sm-se*.RData.
 
@@ -208,8 +208,8 @@ Writes nicu-liv-output-lp*.RData and nicu-liv-output-sm-se*.RData.
 Stage 3: maximal complier class
 --------------------------------------------------------------------------------
 
-    bsub < applications/nicu/estimation/comp-class.sh        4 elements
-    Rscript applications/nicu/estimation/combine-comp-class.R
+    bsub < application/estimation/comp-class.sh        4 elements
+    Rscript application/estimation/combine-comp-class.R
 
 Writes complier-class-out*.RData.
 
@@ -217,7 +217,7 @@ Writes complier-class-out*.RData.
 Threshold diagnostic
 --------------------------------------------------------------------------------
 
-    bsub < applications/nicu/estimation/threshold.sh         single job, roughly 80-90 minutes
+    bsub < application/estimation/threshold.sh         single job, roughly 80-90 minutes
 
 Writes results/applications/nicu/routput/cdf-threshold.rds. Independent of the three stages above: it does
 not read their output and they do not read its.
@@ -230,7 +230,7 @@ complier-class stage. At the full sample size it took 80 minutes on 8 threads.
 Checking a completed run
 --------------------------------------------------------------------------------
 
-    Rscript applications/nicu/estimation/preview-results.R
+    Rscript application/estimation/preview-results.R
 
 Reads everything in results/applications/nicu/routput/ and reports the bandwidth selections, both LIV
 curves and the complier class, exiting non-zero if anything is missing,
@@ -244,7 +244,7 @@ Bandwidths
 
 Both reported bandwidths are fixed, not cross-validated.
 
-  Local polynomial: h = 12 minutes, set by NICU_H_LP in applications/nicu/estimation/common.R. The
+  Local polynomial: h = 12 minutes, set by NICU_H_LP in application/estimation/common.R. The
   cross-validation risk for this estimator has no interior minimum over the grid
   swept in stage 1, so the criterion returns whichever ceiling the grid offers
   rather than an optimum. The bandwidth is therefore chosen on substantive
@@ -252,15 +252,15 @@ Both reported bandwidths are fixed, not cross-validated.
   h = 12 smooths over roughly 31% of it.
 
   Smoothing approximation: h = (7, 6) for the outcome and treatment
-  respectively, set in applications/nicu/estimation/nicu-est.R.
+  respectively, set in application/estimation/nicu-est.R.
 
 
 ================================================================================
-applications/nicu/estimation/other/  --  bounds and densities
+application/estimation/other/  --  bounds and densities
 ================================================================================
 
 Independent of the pipeline above; each honors NICU_DATA (default
-applications/nicu/data/pa_data_overall.csv) and NICU_OUTDIR (default
+application/data/pa_data_overall.csv) and NICU_OUTDIR (default
 results/applications/nicu/routput/).
 
   Bounds-Est.R
@@ -282,18 +282,18 @@ reproduced without re-running the estimation.
 
   File                                Produced by                Used by
   ----------------------------------  -------------------------  ------------------------
-  nicu-liv-cv-{y,a}-local-eps*.RData  applications/nicu/estimation/combine-cv.R    (supporting analysis)
-  nicu-liv-cv-{y,a}-sm-eps*.RData     applications/nicu/estimation/combine-cv.R    (supporting analysis)
-  nicu-liv-output-lp.RData            applications/nicu/estimation/combine-est.R              applications/nicu/main/Figure-2a.R
-  nicu-liv-output-lp-eps0.05.RData    combine-est.R              applications/nicu/appendix/Figure-2a-eps0.05.R
-  nicu-liv-output-sm-se.RData         applications/nicu/estimation/combine-est.R              applications/nicu/main/Figure-2b.R
-  nicu-liv-output-sm-se-eps0.05.RData combine-est.R              applications/nicu/appendix/Figure-2b-eps0.05.R
-  complier-class-out.RData            applications/nicu/estimation/combine-comp-class.R       applications/nicu/main/MCC-Bounds-InText-Results.R
+  nicu-liv-cv-{y,a}-local-eps*.RData  application/estimation/combine-cv.R    (supporting analysis)
+  nicu-liv-cv-{y,a}-sm-eps*.RData     application/estimation/combine-cv.R    (supporting analysis)
+  nicu-liv-output-lp.RData            application/estimation/combine-est.R              application/main/Figure-2a.R
+  nicu-liv-output-lp-eps0.05.RData    combine-est.R              application/appendix/Figure-2a-eps0.05.R
+  nicu-liv-output-sm-se.RData         application/estimation/combine-est.R              application/main/Figure-2b.R
+  nicu-liv-output-sm-se-eps0.05.RData combine-est.R              application/appendix/Figure-2b-eps0.05.R
+  complier-class-out.RData            application/estimation/combine-comp-class.R       application/main/MCC-Bounds-InText-Results.R
   complier-class-out-eps0.05.RData    combine-comp-class.R       (appendix)
-  cdf-threshold.rds                   applications/nicu/estimation/nicu-threshold.R           applications/nicu/main/Summarize-Threshold.R
-  Bounds-Est.RData                    applications/nicu/estimation/other/Bounds-Est.R      applications/nicu/main/MCC-Bounds-InText-Results.R
-  cdenz.RData                         applications/nicu/estimation/other/Z-Density-Est.R   applications/nicu/main/Figure-S4.R
-  mdenz.RData                         applications/nicu/estimation/other/Z-Density-Est.R   applications/nicu/main/Figure-S4.R
+  cdf-threshold.rds                   application/estimation/nicu-threshold.R           application/main/Summarize-Threshold.R
+  Bounds-Est.RData                    application/estimation/other/Bounds-Est.R      application/main/MCC-Bounds-InText-Results.R
+  cdenz.RData                         application/estimation/other/Z-Density-Est.R   application/main/Figure-S4.R
+  mdenz.RData                         application/estimation/other/Z-Density-Est.R   application/main/Figure-S4.R
 
 The LIV files each hold one estimate object (out.nicu.lp or out.nicu.sm) and a
 top-level z.out. Each estimate object carries est1, est2, liv, sd_error, z.out,
@@ -301,7 +301,7 @@ h and n.
 
 
 ================================================================================
-applications/nicu/main/  --  main-text figures and in-text numbers
+application/main/  --  main-text figures and in-text numbers
 ================================================================================
 
 These consume results/applications/nicu/routput/ only. Run from the repository root. Each figure script
@@ -339,11 +339,11 @@ writes a PDF into results/applications/nicu/figures/.
       to 0.3318), from F_T(30) = 0.6758. Prints the estimate and its interval and
       writes results/applications/nicu/routput/cdf-threshold-summary.csv.
 
-      Usage: Rscript applications/nicu/main/Summarize-Threshold.R [path/to/cdf-threshold.rds]
+      Usage: Rscript application/main/Summarize-Threshold.R [path/to/cdf-threshold.rds]
 
 
 ================================================================================
-applications/nicu/appendix/  --  appendix figures
+application/appendix/  --  appendix figures
 ================================================================================
 
   Figure-2a-eps0.05.R, Figure-2b-eps0.05.R
@@ -357,7 +357,7 @@ applications/nicu/appendix/  --  appendix figures
       main-text script.
 
       The ivmte bounds are not repeated: they do not depend on epsilon, so the
-      value reported by applications/nicu/main/MCC-Bounds-InText-Results.R applies to both.
+      value reported by application/main/MCC-Bounds-InText-Results.R applies to both.
 
 
 ================================================================================
@@ -368,36 +368,36 @@ If you only want the reported figures and numbers, skip to step 3: the cached
 objects in results/applications/nicu/routput/ are sufficient.
 
 1. Run commands from the repository root. Place the confidential CSV at
-   applications/nicu/data/pa_data_overall.csv or set NICU_DATA to its path.
+   application/data/pa_data_overall.csv or set NICU_DATA to its path.
    (Or use the synthetic stand-in; see DATA above.)
 
 2. (Slow) Re-run the estimation:
 
-     a. Stage 2:  bsub < applications/nicu/estimation/est-local.sh ; bsub < applications/nicu/estimation/est-smooth.sh
-                  then Rscript applications/nicu/estimation/combine-est.R
-     b. Stage 3:  bsub < applications/nicu/estimation/comp-class.sh
-                  then Rscript applications/nicu/estimation/combine-comp-class.R
-     c. Threshold: bsub < applications/nicu/estimation/threshold.sh
-     d. Bounds:   Rscript applications/nicu/estimation/other/Bounds-Est.R      (requires Gurobi)
-     e. Densities: Rscript applications/nicu/estimation/other/Z-Density-Est.R
+     a. Stage 2:  bsub < application/estimation/est-local.sh ; bsub < application/estimation/est-smooth.sh
+                  then Rscript application/estimation/combine-est.R
+     b. Stage 3:  bsub < application/estimation/comp-class.sh
+                  then Rscript application/estimation/combine-comp-class.R
+     c. Threshold: bsub < application/estimation/threshold.sh
+     d. Bounds:   Rscript application/estimation/other/Bounds-Est.R      (requires Gurobi)
+     e. Densities: Rscript application/estimation/other/Z-Density-Est.R
 
    Stage 1 (cross-validation) is optional and feeds none of the above.
 
    Wait for each stage to finish before running its combine script: the combine
    scripts exit non-zero rather than assemble a partial result.
 
-   Then: Rscript applications/nicu/estimation/preview-results.R
+   Then: Rscript application/estimation/preview-results.R
 
 3. Reproduce the reported output:
 
-     Rscript applications/nicu/main/Figure-2a.R
-     Rscript applications/nicu/main/Figure-2b.R
-     Rscript applications/nicu/main/Figure-S4.R
-     Rscript applications/nicu/main/MCC-Bounds-InText-Results.R
-     Rscript applications/nicu/main/Summarize-Threshold.R
-     Rscript applications/nicu/appendix/Figure-2a-eps0.05.R
-     Rscript applications/nicu/appendix/Figure-2b-eps0.05.R
-     Rscript applications/nicu/appendix/MCC-InText-Results-eps0.05.R
+     Rscript application/main/Figure-2a.R
+     Rscript application/main/Figure-2b.R
+     Rscript application/main/Figure-S4.R
+     Rscript application/main/MCC-Bounds-InText-Results.R
+     Rscript application/main/Summarize-Threshold.R
+     Rscript application/appendix/Figure-2a-eps0.05.R
+     Rscript application/appendix/Figure-2b-eps0.05.R
+     Rscript application/appendix/MCC-InText-Results-eps0.05.R
 
    Figures are written to results/applications/nicu/figures/.
 

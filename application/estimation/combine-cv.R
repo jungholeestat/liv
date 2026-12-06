@@ -4,7 +4,7 @@
 ## Writes, for each epsilon:
 ##   results/applications/nicu/routput/nicu-liv-cv-{y,a}-local-<eps>.RData   (cv_res_{y,a}_lp, hhat.{y,a}.lp)
 ##   results/applications/nicu/routput/nicu-liv-cv-{y,a}-sm-<eps>.RData      (cv_res_{y,a}_sm, hhat.{y,a}.sm)
-source("applications/nicu/estimation/common.R")
+source("application/estimation/common.R")
 cfg <- nicu_cfg()
 
 ## Fail closed: a partial run must not look like a complete one to `set -e`, to a

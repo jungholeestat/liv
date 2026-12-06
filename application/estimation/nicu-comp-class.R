@@ -12,7 +12,7 @@
 ## LSB_JOBINDEX 1..4 -> eps(2) x part(numer = y, denom = a)
 ## =============================================================================
 t0 <- Sys.time()
-source("applications/nicu/estimation/common.R")
+source("application/estimation/common.R")
 cfg <- nicu_cfg()
 i <- cfg$idx
 if (i < 1L || i > NICU_CC_N) stop("LSB_JOBINDEX ", i, " out of range 1..", NICU_CC_N)

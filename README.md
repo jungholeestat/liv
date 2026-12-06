@@ -8,7 +8,7 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 |---|---|
 | `utils/` | Shared estimators, dependency installation, filesystem paths, and reference scripts |
 | `simulations/` | The four simulation entry points |
-| `applications/nicu/` | NICU estimation, reporting, configuration, and input-data instructions |
+| `application/` | NICU estimation, reporting, configuration, and input-data instructions |
 | `results/simulations/` | Simulation outputs, created by each driver |
 | `results/applications/nicu/routput/` | Imported application reference caches and estimation outputs |
 | `results/applications/nicu/figures/` | Application figures |
@@ -50,19 +50,19 @@ Sample sizes, replication counts, bandwidth grids, and worker counts remain conf
 
 ## NICU application
 
-The application source is under `applications/nicu/`. LIV estimation, maximal-complier-class estimation and the threshold diagnostic use the `application` selection in `utils/utils.R`. Application configuration and data preparation remain in `applications/nicu/estimation/common.R`. See [applications/nicu/README.txt](applications/nicu/README.txt) for the full pipeline and environment settings.
+The application source is under `application/`. LIV estimation, maximal-complier-class estimation and the threshold diagnostic use the `application` selection in `utils/utils.R`. Application configuration and data preparation remain in `application/estimation/common.R`. See [application/README.txt](application/README.txt) for the full pipeline and environment settings.
 
 To rebuild a figure from an imported reference cache:
 
 ```sh
-Rscript applications/nicu/main/Figure-2a.R
-Rscript applications/nicu/main/Figure-2b.R
+Rscript application/main/Figure-2a.R
+Rscript application/main/Figure-2b.R
 ```
 
 To run an estimation job, supply the input and job settings, for example on a Unix-like shell:
 
 ```sh
-NICU_DATA=/secure/path/pa_data_overall.csv NICU_METHOD=lp LSB_JOBINDEX=1 Rscript applications/nicu/estimation/nicu-est.R
+NICU_DATA=/secure/path/pa_data_overall.csv NICU_METHOD=lp LSB_JOBINDEX=1 Rscript application/estimation/nicu-est.R
 ```
 
 This launches one estimation element. Run the required elements before using the combine scripts; the application README describes the job counts and LSF wrappers. The wrappers retain the original cluster settings and may need adaptation for another cluster.
@@ -71,7 +71,7 @@ This launches one estimation element. Run the required elements before using the
 
 The confidential application data are intentionally excluded. Two additional assets from the supplied archive have not yet been imported:
 
-- `applications/nicu/data/pa_data_overall_synthetic.csv`.
+- `application/data/pa_data_overall_synthetic.csv`.
 - `results/applications/nicu/routput/Bounds-Est.RData`.
 
 The synthetic-data generator needs access to the confidential input, so it cannot replace distributing the synthetic CSV to readers. The combined MCC/bounds reporting script and the preview script still require the missing bounds cache. Existing reference caches support the other reporting scripts; synthetic estimates are illustrative and do not reproduce the paper's empirical numbers.
