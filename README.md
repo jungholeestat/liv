@@ -6,7 +6,7 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 
 | Directory | Contents |
 |---|---|
-| `utils/` | Simulation utilities, shared filesystem paths, and retained legacy examples |
+| `utils/` | Shared simulation/application utilities, filesystem paths, and retained reference scripts |
 | `simulations/` | The four simulation entry points |
 | `applications/nicu/` | NICU estimation, reporting, application-specific functions, and input-data instructions |
 | `results/simulations/` | Simulation outputs, created by each driver |
@@ -25,6 +25,12 @@ Rscript scripts/install_dependencies.R
 ```
 
 Re-estimating the application bounds also requires the separately installed, licensed Gurobi R package. Reading the cached bounds does not require a new solver run. The installation script is not a package-version lockfile.
+
+## Shared utilities
+
+All four simulation drivers and the NICU estimation drivers load `utils/utils.R` and select their study with `use_liv_utils()`. The study selection preserves the original calculations and defaults. See [utils/README.md](utils/README.md) for the selectors and validation scope.
+
+The previous simulation utility files and the three files under `applications/nicu/functions/` are retained as references. The active drivers no longer source those copies.
 
 ## Simulations
 
@@ -45,7 +51,7 @@ Sample sizes, replication counts, bandwidth grids, and worker counts remain conf
 
 ## NICU application
 
-The application source is under `applications/nicu/`. Its application-specific utilities remain in `applications/nicu/functions/`, and the original application README is retained and updated for this layout. See [applications/nicu/README.txt](applications/nicu/README.txt) for the full pipeline and environment settings.
+The application source is under `applications/nicu/`. LIV estimation, maximal-complier-class estimation and the threshold diagnostic use the `application` selection in `utils/utils.R`. Application configuration and data preparation remain in `applications/nicu/estimation/common.R`. See [applications/nicu/README.txt](applications/nicu/README.txt) for the full pipeline and environment settings.
 
 To rebuild a figure from an imported reference cache:
 
@@ -71,4 +77,4 @@ The confidential application data are intentionally excluded. Two additional ass
 
 The synthetic-data generator needs access to the confidential input, so it cannot replace distributing the synthetic CSV to readers. The combined MCC/bounds reporting script and the preview script still require the missing bounds cache. Existing reference caches support the other reporting scripts; synthetic estimates are illustrative and do not reproduce the paper's empirical numbers.
 
-This reorganization preserves all previously tracked application files, including cached results and figure PDFs. Statistical implementations, simulation settings, and existing metric rules are retained. It updates source/output paths and figure filenames and repairs the supplementary S5.1 plot's previously undefined results object. Utility consolidation and substantive estimator corrections remain separate tasks.
+All previously tracked application files, including cached results and figure PDFs, are retained. The shared utility preserves the active statistical implementations, simulation settings, and existing metric rules. Full Monte Carlo validation remains incomplete, and the confidential-data application has not been re-estimated with the shared utility; see the validation scope in `utils/README.md`.

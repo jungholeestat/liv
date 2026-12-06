@@ -59,8 +59,9 @@ The confidential pa_data_overall.csv is NOT redistributed here. Estimation
 defaults to applications/nicu/data/pa_data_overall.csv; override with NICU_DATA. The dataset is from Lorch et al. (2012) and
 is governed by the Pennsylvania birth-records data use agreement.
 
-A fully SYNTHETIC stand-in, applications/nicu/data/pa_data_overall_synthetic.csv, is provided so
-that the pipeline can be exercised without the confidential data. It is produced
+The fully SYNTHETIC stand-in, applications/nicu/data/pa_data_overall_synthetic.csv,
+is pending import. Once supplied, it can exercise the pipeline without the
+confidential data. It is produced
 by applications/nicu/data/make_synthetic_data.R (base R, no extra packages), run once locally
 against the real file. It shares the exact 121-column schema, names, order and
 types, so the position-based covariate selection is unchanged; the generator
@@ -88,7 +89,7 @@ agreement requires, together with appropriate attribute- and membership-inferenc
 checks.
 
 All scripts assume the working directory is the repository root.
-Source paths are root-qualified, e.g. source("applications/nicu/functions/utils.R"),
+Source paths are root-qualified, e.g. source("utils/utils.R"),
 and cache paths resolve under results/applications/nicu/routput/.
 
 
@@ -98,7 +99,8 @@ LAYOUT
 
     README.txt              This file
 
-    applications/nicu/functions/              Estimators, sourced by the drivers
+    utils/utils.R                            Active utilities shared with the simulations
+    applications/nicu/functions/              Original utility copies, retained as references
     applications/nicu/estimation/             The estimation pipeline
         common.R                Shared configuration and data preparation
         nicu-cv.R               One element of the bandwidth cross-validation
@@ -119,30 +121,31 @@ in: paths inside them are resolved from the repository root.
 
 
 ================================================================================
-applications/nicu/functions/  --  shared estimation code
+utils/utils.R  --  active shared estimation code
 ================================================================================
 
-Sourced by the drivers; not run on their own. Configuration is read from the
-environment at source time, so one copy of each file serves every job:
-NICU_EPS (the truncation value), NICU_SL_LIB, NICU_CHUNK, NICU_ABLOCK. All have
-defaults, so the files can also be sourced interactively.
+The four estimation drivers load the repository's central utility file and select
+its preserved application implementation:
 
-  utils.R
-      Doubly robust LIV estimators and helpers:
-        smooth_est    derivative of the dose-response, smoothing approach
-        dctseff       derivative of the dose-response, local polynomial
-        cv            cross-validated bandwidth selection
-        npliv_lp,
-        npliv_smooth  convenience wrappers forming the LIV ratio in one call
+    source(liv_path("utils", "utils.R"))
+    use_liv_utils("application")
 
-  complier-class-utils.R
-      The same estimators plus the maximal complier class:
-        drc           dose-response at given instrument values
-        comp_class    class size and within-class treatment effect
+NICU_EPS is set before this selection, as in the original drivers. NICU_SL_LIB,
+NICU_CHUNK and NICU_ABLOCK retain their original environment-variable defaults.
+The selected functions retain the original application numerical calculations,
+folds, bandwidths and return values:
 
-  threshold-utils.R
-      cdf_threshold: F_T(z) = P(T <= z) under the latent threshold model.
-      Source AFTER complier-class-utils.R, which defines drc().
+    smooth_est, dctseff       Derivative estimators
+    cv                       Cross-validated bandwidth selection
+    npliv_lp, npliv_smooth    LIV ratio convenience wrappers
+    drc, comp_class           Dose response and maximal complier class
+    cdf_threshold             F_T(z) under the latent threshold model
+
+The three files in applications/nicu/functions/ are retained unchanged as
+historical references. Active drivers do not source them. The central selection
+uses the main application's correct derivative and the identical active drc()
+used by the original complier-class and threshold analyses; it omits the unused,
+erroneous duplicate derivative from complier-class-utils.R.
 
 The drivers call the estimators directly rather than through npliv_lp and
 npliv_smooth, so that the numerator and denominator can run as separate jobs;

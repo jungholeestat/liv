@@ -24,7 +24,8 @@ suppressPackageStartupMessages({
   library(foreign); library(mvtnorm); library(ranger); library(SuperLearner)
   library(lokern);  library(KernSmooth); library(numDeriv)
 })
-source(liv_path("applications", "nicu", "functions", "complier-class-utils.R"))
+source(liv_path("utils", "utils.R"))
+use_liv_utils("application")
 
 nicu_banner(cfg, sprintf("comp-class  eps=%g  part=%s  [array %d of 4]", eps, part, i))
 

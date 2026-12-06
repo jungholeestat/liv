@@ -8,7 +8,8 @@ rm(list=ls())
 
 source(file.path("utils", "project_paths.R"))
 
-source(liv_path("utils", "simu2_supp_S51_utils.R"))
+source(liv_path("utils", "utils.R"))
+use_liv_utils("simu2_supp_S51")
 
 out_dir <- liv_results("simulations", "simu2_supp_S51")
 liv_ensure_dir(out_dir)

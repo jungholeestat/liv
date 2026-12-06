@@ -18,8 +18,8 @@ suppressPackageStartupMessages({
   library(mvtnorm); library(ranger); library(SuperLearner)
   library(lokern);  library(KernSmooth); library(numDeriv)
 })
-source(liv_path("applications", "nicu", "functions", "complier-class-utils.R"))
-source(liv_path("applications", "nicu", "functions", "threshold-utils.R"))
+source(liv_path("utils", "utils.R"))
+use_liv_utils("application")
 
 nicu_banner(cfg, "threshold  F_T(30)")
 

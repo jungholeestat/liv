@@ -31,7 +31,8 @@ suppressPackageStartupMessages({
   library(mvtnorm); library(ranger); library(SuperLearner)
   library(lokern);  library(KernSmooth); library(numDeriv)
 })
-source(liv_path("applications", "nicu", "functions", "utils.R"))
+source(liv_path("utils", "utils.R"))
+use_liv_utils("application")
 
 nicu_banner(cfg, sprintf("est method=%s  eps=%g  part=%s  [array %d of 4]",
                          cfg$method, eps, part, i))

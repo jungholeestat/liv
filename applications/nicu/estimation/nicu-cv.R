@@ -33,13 +33,14 @@ eps <- NICU_EPS_GRID[1 + (i - 1) %/% (2 * nk)]
 vr  <- c("y", "a")[1 + ((i - 1) %/% nk) %% 2]
 hs  <- NICU_H_CHUNKS[[1 + (i - 1) %% nk]]
 
-## epsilon must be set BEFORE applications/nicu/functions/utils.R is sourced -- it is read there.
+## epsilon must be set BEFORE selecting the application utilities -- it is read there.
 Sys.setenv(NICU_EPS = format(eps, scientific = FALSE))
 suppressPackageStartupMessages({
   library(mvtnorm); library(ranger); library(SuperLearner)
   library(lokern);  library(KernSmooth); library(numDeriv)
 })
-source(liv_path("applications", "nicu", "functions", "utils.R"))
+source(liv_path("utils", "utils.R"))
+use_liv_utils("application")
 
 nicu_banner(cfg, sprintf("cv  method=%s  eps=%g  var=%s  hs=%s  [array %d of %d]",
                          cfg$method, eps, vr, paste(hs, collapse = ","), i, NICU_CV_N))

@@ -6,7 +6,9 @@ library(parallel)
 library(ggplot2)
 library(grid)
 
-source(liv_path("utils", "simu34_utils.R"))
+utils_path <- normalizePath(liv_path("utils", "utils.R"), mustWork = TRUE)
+source(utils_path)
+use_liv_utils("simu4_supp_S522")
 
 ######## 1. settings ########
 
@@ -244,8 +246,11 @@ tryCatch({
   if (n_workers > 1) {
     cl <- makeCluster(n_workers)
     # Each worker loads its own copy of the utility functions.
-    clusterCall(cl, function(path) { source(path, local = .GlobalEnv); NULL },
-                 normalizePath(liv_path("utils", "simu34_utils.R"), mustWork = TRUE))
+    clusterCall(cl, function(path, study) {
+      source(path, local = .GlobalEnv)
+      use_liv_utils(study, envir = .GlobalEnv)
+      NULL
+    }, utils_path, "simu4_supp_S522")
     clusterExport(cl, c("sl_lib", "epsilon", "n_pts", "npts_int"))
   }
   for (n in ns) {

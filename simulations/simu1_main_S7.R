@@ -6,8 +6,9 @@ library(foreach)
 library(doParallel)
 library(ggplot2)
 
-utils_file <- liv_path("utils", "simu1_main_S7_utils.R")
+utils_file <- liv_path("utils", "utils.R")
 source(utils_file)
+use_liv_utils("simu1_main_S7")
 
 out_dir <- liv_results("simulations", "simu1_main_S7")
 liv_ensure_dir(out_dir)
@@ -48,6 +49,7 @@ clusterEvalQ(myCluster, {
   library(MASS)
   library(KernSmooth)
   source(utils_file)
+  use_liv_utils("simu1_main_S7", envir = .GlobalEnv)
 })
 
 rmse_results = list()
