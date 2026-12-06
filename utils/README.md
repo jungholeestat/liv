@@ -24,8 +24,9 @@ For the application, set `NICU_EPS` before calling `use_liv_utils("application")
 
 `liv_utils(study)` also returns a private environment for explicit calls such as `u$simulate_data(...)`. Existing legacy prediction methods in a session can still affect S3 dispatch; the active drivers use `use_liv_utils()` to install the shared prediction method.
 
-## Retained reference files
+## Other files
 
+- `install_dependencies.R` installs the packages used by the active workflows. Run `Rscript utils/install_dependencies.R` from the repository root.
 - `project_paths.R` remains the active repository/results path helper.
 - `simu1_main_S7_utils.R`, `simu2_supp_S51_utils.R` and `simu34_utils.R` are retained original references; the active simulation drivers no longer source them.
 - The three files under `applications/nicu/functions/` are retained original references; the active application drivers no longer source them. Their active `drc()`, `comp_class()` and `cdf_threshold()` calculations are included in the shared utility. The main application's derivative implementation is retained rather than the unused, incorrectly scaled complier-file derivative copy. The main application's `npliv_lp()` return format is retained; the unused alternate complier-file wrapper is not a separate API.

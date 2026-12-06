@@ -1,5 +1,5 @@
 # Install packages for the active simulation and application workflows.
-# Run from the repository root: Rscript scripts/install_dependencies.R
+# Run from the repository root: Rscript utils/install_dependencies.R
 packages <- c(
   "MASS", "KernSmooth", "foreach", "doParallel", "ggplot2", "numDeriv",
   "SuperLearner", "ranger", "gam", "foreign", "mvtnorm", "lokern",

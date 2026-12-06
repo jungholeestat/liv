@@ -6,13 +6,12 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 
 | Directory | Contents |
 |---|---|
-| `utils/` | Shared simulation/application utilities, filesystem paths, and retained reference scripts |
+| `utils/` | Shared estimators, dependency installation, filesystem paths, and reference scripts |
 | `simulations/` | The four simulation entry points |
 | `applications/nicu/` | NICU estimation, reporting, application-specific functions, and input-data instructions |
 | `results/simulations/` | Simulation outputs, created by each driver |
 | `results/applications/nicu/routput/` | Imported application reference caches and estimation outputs |
 | `results/applications/nicu/figures/` | Application figures |
-| `scripts/` | Dependency installation |
 
 **Run all commands from the repository root**, the directory containing this README. The shared `utils/project_paths.R` helper resolves paths from that directory. `NICU_DATA`, `NICU_OUTDIR`, `NICU_PARTDIR`, and `NICU_FIGDIR` can override application defaults.
 
@@ -21,7 +20,7 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 Install R, then install the packages used by the active workflows:
 
 ```sh
-Rscript scripts/install_dependencies.R
+Rscript utils/install_dependencies.R
 ```
 
 Re-estimating the application bounds also requires the separately installed, licensed Gurobi R package. Reading the cached bounds does not require a new solver run. The installation script is not a package-version lockfile.
