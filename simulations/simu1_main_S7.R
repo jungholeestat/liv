@@ -18,8 +18,6 @@ nsim = 100
 n_values = c(5000, 20000)
 beta = c(0.2, 0.2, 0.3, -0.1)
 
-# As in the original simu6.R, evaluate RMSE over the central 80% of the
-# marginal instrument distribution.
 thre <- 0.1
 z.out <- simulate_data(521, beta, 500)$z
 lb = quantile(z.out, thre)
@@ -27,17 +25,12 @@ ub = quantile(z.out, 1-thre)
 idx = which(z.out >= lb & z.out <= ub)
 z.out <- sort(z.out[idx])
 
-# Optional extra speed-up with only a very small change to the numerical RMSE
-# integration grid:
-# z.out <- seq(lb, ub, length.out=100)
-
 true_num.out <- z.out^2 - 0.5*z.out
 true_den.out <- rep(1, length(z.out))
 true.out <- true_num.out/true_den.out
 psi_true <- 1/6
 
-# Keep the original parallel setup. If RAM pressure is high, cap this at 4--6
-# workers; the optimized inner loops make that much less costly.
+# parallel setup
 n_workers <- max(1, detectCores()-1)
 myCluster = makeCluster(n_workers, type="PSOCK")
 registerDoParallel(myCluster)
@@ -75,8 +68,7 @@ for (n in n_values) {
       x = x[order_z, , drop=FALSE]
       z = z[order_z]
 
-      # Delta_pi, Delta_lambda, Delta_mu ~ N(n^{-alpha}, n^{-2 alpha}),
-      # independently across nuisance functions.
+      # delta_pi, Delta_lambda, Delta_mu ~ N(n^{-alpha}, n^{-2 alpha})
       delta_pi = rnorm(1, n^(-alpha), n^(-alpha))
       delta_pi = max(-1, min(1, delta_pi))
       delta_lambda = rnorm(1, n^(-alpha), n^(-alpha))
