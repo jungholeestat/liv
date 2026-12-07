@@ -4,7 +4,15 @@
 .Rhistory
 .RData
 
-# Regenerated runs; the imported application reference results remain tracked.
-/results/simulations/
+# Retain simulation reference RDS files; ignore other regenerated outputs.
+/results/simulations/**
+!/results/simulations/simu1_main_S7/
+!/results/simulations/simu3_supp_S521/
+!/results/simulations/simu4_supp_S522/
+!/results/simulations/simu1_main_S7/*.rds
+!/results/simulations/simu3_supp_S521/*.rds
+!/results/simulations/simu4_supp_S522/*.rds
+
+# Imported application reference results remain tracked.
 /results/applications/nicu/parts/
 /results/applications/nicu/routput/*-synthetic*
