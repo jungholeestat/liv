@@ -9,7 +9,7 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 | `utils/` | Shared estimators, dependency installation, filesystem paths, and reference scripts |
 | `simulations/` | The four simulation entry points |
 | `application/` | NICU estimation, reporting, configuration, and input-data instructions |
-| `results/simulations/` | Imported simulation reference RDS files and driver outputs |
+| `results/simulations/` | Imported simulation reference results, figure PDFs, and driver outputs |
 | `results/applications/nicu/routput/` | Imported application reference caches and estimation outputs |
 | `results/applications/nicu/figures/` | Application figures |
 
@@ -48,7 +48,7 @@ Rscript simulations/simu1_main_S7.R
 
 Sample sizes, replication counts, bandwidth grids, and worker counts remain configured in the drivers. The supplementary S5.1 driver currently defaults to `n = 20000`; its Figure S1 output is the configured single-size plot, not an automated reconstruction of both manuscript panels. Its original FORK parallel backend requires a platform that supports it.
 
-Saved reference results are available for the main-paper simulation (historically Simu6) and supplementary Simu3 and Simu4. See [results/README.md](results/README.md) for the file formats, original filenames, and the Simu4 interval-length reporting distinction. The main-paper RDS files contain RMSE summaries; the Simu3 and Simu4 RDS files retain the uploaded replication-level results. No saved results for supplementary S5.1 have been supplied.
+Saved reference results are available for the main-paper simulation (historically Simu6), supplementary S5.1 at n = 2000, and supplementary Simu3 and Simu4. The seven supplied simulation figure PDFs are also included in their corresponding result directories. See [results/README.md](results/README.md) for filenames, validation, the S5.1 alpha grids and rejected n = 20000 CSV, and the Simu4 interval-length reporting distinction. The main-paper RDS files contain RMSE summaries; the Simu3 and Simu4 RDS files retain the uploaded replication-level results.
 
 The simulation drivers still run estimation when invoked. They do not automatically load these imported caches; running a driver can overwrite reference outputs with the same filename.
 
