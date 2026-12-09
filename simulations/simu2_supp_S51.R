@@ -6,8 +6,10 @@ source(file.path("utils", "project_paths.R"))
 source(liv_path("utils", "utils.R"))
 use_liv_utils("simu2_supp_S51")
 
-out_dir <- liv_results("simulations", "simu2_supp_S51")
+out_dir <- liv_results("simulation", "routputs", "simu2_supp_S51")
+fig_dir <- liv_results("simulation", "figures")
 liv_ensure_dir(out_dir)
+liv_ensure_dir(fig_dir)
 library(foreach)
 library(doParallel)
 library(ggplot2)
@@ -88,7 +90,7 @@ p <- ggplot(data, aes(x = x, y = y, color = line, group = line)) +
     axis.title = element_text(size = 16)  
   )
 
-ggsave(file.path(out_dir, "FigS1.pdf"), p, width = 7, height = 7)
+ggsave(file.path(fig_dir, "FigS1.pdf"), p, width = 7, height = 7)
 if (interactive()) print(p)
 
 

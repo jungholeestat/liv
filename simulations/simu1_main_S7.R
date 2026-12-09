@@ -10,8 +10,10 @@ utils_file <- liv_path("utils", "utils.R")
 source(utils_file)
 use_liv_utils("simu1_main_S7")
 
-out_dir <- liv_results("simulations", "simu1_main_S7")
+out_dir <- liv_results("simulation", "routputs", "simu1_main_S7")
+fig_dir <- liv_results("simulation", "figures")
 liv_ensure_dir(out_dir)
+liv_ensure_dir(fig_dir)
 
 alphas = seq(from = 0.01, to = 0.3, by=0.01)
 nsim = 100
@@ -142,5 +144,5 @@ p = ggplot(data_plot, aes(x=alpha, y=RMSE, color=Method, group=Method)) +
   )
 
 if (interactive()) print(p)
-ggsave(file.path(out_dir, "Fig1.pdf"), p, width=10, height=4.5)
+ggsave(file.path(fig_dir, "Fig1.pdf"), p, width=10, height=4.5)
 

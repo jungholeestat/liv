@@ -31,8 +31,10 @@ hs3 <- seq(0.02, 2, by = 0.02)
 stopifnot(all(ns >= 30), M >= 1, D >= 2, B_bw >= 1, B_bw == floor(B_bw),
             n_workers >= 1)
 
-out_dir <- liv_results("simulations", "simu3_supp_S521")
+out_dir <- liv_results("simulation", "routputs", "simu3_supp_S521")
+fig_dir <- liv_results("simulation", "figures")
 liv_ensure_dir(out_dir)
+liv_ensure_dir(fig_dir)
 
 # For a small trial run, edit the settings above, for example:
 # ns <- 500; M <- 2; D <- 9; n_workers <- 1
@@ -249,9 +251,9 @@ p_length <- ggplot(plot_data, aes(x = n, y = avg_length, color = method, group =
   theme_minimal(base_size = 16)
 
 # No axis caps or removal of large finite values.
-ggsave(file.path(out_dir, "average_coverage.pdf"),
+ggsave(file.path(fig_dir, "simu3_supp_S521_average_coverage.pdf"),
         p_cov, width = 7, height = 7)
-ggsave(file.path(out_dir, "average_interval_length.pdf"),
+ggsave(file.path(fig_dir, "simu3_supp_S521_average_interval_length.pdf"),
         p_length, width = 7, height = 7)
 
 pdf(file.path(out_dir, "FigS2.pdf"), width = 14, height = 7)

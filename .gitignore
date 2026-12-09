@@ -5,22 +5,24 @@
 .RData
 
 # Retain imported simulation references; ignore other regenerated outputs.
-/results/simulations/**
-!/results/simulations/simu1_main_S7/
-!/results/simulations/simu2_supp_S51/
-!/results/simulations/simu3_supp_S521/
-!/results/simulations/simu4_supp_S522/
-!/results/simulations/simu1_main_S7/*.rds
-!/results/simulations/simu3_supp_S521/*.rds
-!/results/simulations/simu4_supp_S522/*.rds
-!/results/simulations/simu1_main_S7/Fig1.pdf
-!/results/simulations/simu2_supp_S51/FigS1_n2000.pdf
-!/results/simulations/simu2_supp_S51/FigS1_n20000.pdf
-!/results/simulations/simu2_supp_S51/rmse_n2000.csv
-!/results/simulations/simu3_supp_S521/average_coverage.pdf
-!/results/simulations/simu3_supp_S521/average_interval_length.pdf
-!/results/simulations/simu4_supp_S522/average_coverage.pdf
-!/results/simulations/simu4_supp_S522/average_interval_length.pdf
+/results/simulation/**
+!/results/simulation/figures/
+!/results/simulation/figures/Fig1.pdf
+!/results/simulation/figures/FigS1_n2000.pdf
+!/results/simulation/figures/FigS1_n20000.pdf
+!/results/simulation/figures/simu3_supp_S521_average_coverage.pdf
+!/results/simulation/figures/simu3_supp_S521_average_interval_length.pdf
+!/results/simulation/figures/simu4_supp_S522_average_coverage.pdf
+!/results/simulation/figures/simu4_supp_S522_average_interval_length.pdf
+!/results/simulation/routputs/
+!/results/simulation/routputs/simu1_main_S7/
+!/results/simulation/routputs/simu2_supp_S51/
+!/results/simulation/routputs/simu3_supp_S521/
+!/results/simulation/routputs/simu4_supp_S522/
+!/results/simulation/routputs/simu1_main_S7/*.rds
+!/results/simulation/routputs/simu2_supp_S51/rmse_n2000.csv
+!/results/simulation/routputs/simu3_supp_S521/*.rds
+!/results/simulation/routputs/simu4_supp_S522/*.rds
 
 # Imported application reference results remain tracked.
 /results/application/parts/
