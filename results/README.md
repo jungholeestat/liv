@@ -7,7 +7,7 @@ Generated simulation outputs go under `results/simulation/routputs/<simulation-n
 | Directory | Files | Saved object |
 |---|---|---|
 | `routputs/simu1_main_S7/` | `rmse_n5000.rds`, `rmse_n20000.rds` | Numeric 3-by-30 RMSE matrix, with method row names and alpha column names |
-| `routputs/simu2_supp_S51/` | `rmse_n2000.csv` | Original 3-by-27 RMSE table; rows Plug-in, LP, Smooth; columns alpha = 0.02 through 0.28 in steps of 0.01 |
+| `routputs/simu2_supp_S51/` | `rmse_n2000.csv`, `rmse_n20000.csv` | Original RMSE tables; rows Plug-in, LP, Smooth; alpha = 0.02 through 0.28 (n = 2000) or 0.30 (n = 20000), in steps of 0.01 |
 | `routputs/simu3_supp_S521/` | `results_n500.rds` through `results_n5000.rds`, in steps of 500 | Original Simu3 result lists, including raw estimates, standard errors, bandwidth pilots, and summaries |
 | `routputs/simu4_supp_S522/` | `results_n500.rds` through `results_n5000.rds`, in steps of 500 | Original Simu4 result lists, including raw ratio components, standard errors, bandwidth pilots, and summaries |
 
@@ -31,6 +31,8 @@ The drivers still perform estimation rather than loading these reference files. 
 
 All seven PDFs are byte-for-byte copies of the supplied files, renamed to the current study and output conventions. Figure S1 retains separate sample-size panels; Figure S2 and S3 retain separate coverage and interval-length panels. No combined `FigS1.pdf`, `FigS2.pdf`, or `FigS3.pdf` was constructed during import.
 
+**Figure S1 at n = 20000:** a subsequent rerun reproduces the CSV's first three LP values, which disagree with this historical PDF. See the S5.1 validation below. The PDF remains an unchanged record of the supplied paper panel; those three points need correction for a figure that reproduces the current script.
+
 | Supplied filename | Path under `results/simulation/` | Paper figure |
 |---|---|---|
 | `simu6_rmse(2).pdf` | `figures/Fig1.pdf` | Figure 1, both sample sizes |
@@ -49,15 +51,19 @@ The repository does not contain the current manuscript. Both historical Simu1 PD
 
 `rmse_n2000.csv` is an unchanged copy of `rmse2000(1).csv`. Its generic `result.1` through `result.27` headers do not encode alpha or method names. The row order is Plug-in, LP, Smooth, and alpha runs from 0.02 to 0.28 in steps of 0.01, as established by the matching Figure S1 panel. All 81 values match the plotted points within PDF coordinate precision (maximum absolute difference below 0.000007). This historical grid is shorter than the current driver's 0.02 through 0.30 grid; no missing columns were fabricated.
 
-The supplied `rmse20000(1).csv` was **not imported** as a reference result. It has 29 columns corresponding to alpha = 0.02 through 0.30, but its first three LP values disagree with both the supplied PDF and the panel embedded in the older paper:
+`rmse_n20000.csv` is an unchanged copy of `rmse20000(1).csv`, imported after independently rerunning the three disputed LP cells. It has 29 columns corresponding to alpha = 0.02 through 0.30. At n = 20000, 100 replications for each alpha below reproduce the CSV's LP values to within 3e-13, and reproduce the Plug-in control values to within 3.4e-13. The historical PDF and the panel embedded in the older paper have different first three LP values:
 
-| Alpha | Supplied CSV, LP row | PDF, approximate RMSE |
-|---|---|---|
-| 0.02 | 0.0347083164636396 | 0.076323 |
-| 0.03 | 0.0379699760863557 | 0.064463 |
-| 0.04 | 0.0426426367493768 | 0.055820 |
+| Alpha | Fresh LP RMSE | Supplied CSV, LP row | PDF, approximate RMSE |
+|---|---|---|---|
+| 0.02 | 0.0347083164639330 | 0.0347083164636396 | 0.076323 |
+| 0.03 | 0.0379699760863234 | 0.0379699760863557 | 0.064463 |
+| 0.04 | 0.0426426367494019 | 0.0426426367493768 | 0.055820 |
 
-The other 84 values agree within PDF coordinate precision. A corrected source table or independent rerun is needed to resolve these three cells. Values inferred from drawing coordinates were not substituted into the CSV. The n = 20000 PDF is retained as a verified paper figure; no validated n = 20000 numeric S5.1 reference table is included.
+The rerun used R 4.3.2, the unchanged S5.1 functions, the original seeds, the 400-point evaluation grid and the original RMSE rule. It applied no error trimming. None of the 120,000 LP squared errors exceeded 10, so that cutoff would not affect these cells. R's lazy evaluation of the nuisance perturbations was preserved: the propensity-mean perturbation is first drawn after LP samples its split. A paired replication also gave identical estimates and RNG states under the original and current utility files.
+
+The other 84 CSV values agree with the historical PDF within its coordinate precision. This targeted rerun covers Plug-in and LP at alpha = 0.02, 0.03 and 0.04; Smooth and the remaining alpha values were not freshly rerun. The PDF discrepancy is resolved in favor of the CSV for the three LP cells, while its historical cause remains unknown. The original plotting script saved `rmses` but plotted a separate `rmse20000` object without showing a file-loading step.
+
+The [rerun record](simulation/routputs/simu2_supp_S51/validation_n20000_alpha002_004/README.md) documents settings, comparison tables, raw replication estimates and the R session. Reproduce it with `Rscript simulations/validation/simu2_n20000_alpha002_004.R 6` from the repository root. The production simulation driver and estimators were not modified.
 
 ## Application reference results
 
