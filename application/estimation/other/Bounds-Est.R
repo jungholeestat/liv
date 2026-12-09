@@ -4,7 +4,7 @@ library(ivmte)
 
 rm(list=ls())
 source("utils/project_paths.R")
-nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("applications", "nicu", "routput"))
+nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("application", "routput"))
 
 liv_ensure_dir(nicu_outdir)
 

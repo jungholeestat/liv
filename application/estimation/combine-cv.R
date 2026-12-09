@@ -2,8 +2,8 @@
 ## objects the estimation step expects.  Cheap; run on the login node:
 ##     Rscript combine-cv.R
 ## Writes, for each epsilon:
-##   results/applications/nicu/routput/nicu-liv-cv-{y,a}-local-<eps>.RData   (cv_res_{y,a}_lp, hhat.{y,a}.lp)
-##   results/applications/nicu/routput/nicu-liv-cv-{y,a}-sm-<eps>.RData      (cv_res_{y,a}_sm, hhat.{y,a}.sm)
+##   results/application/routput/nicu-liv-cv-{y,a}-local-<eps>.RData   (cv_res_{y,a}_lp, hhat.{y,a}.lp)
+##   results/application/routput/nicu-liv-cv-{y,a}-sm-<eps>.RData      (cv_res_{y,a}_sm, hhat.{y,a}.sm)
 source("application/estimation/common.R")
 cfg <- nicu_cfg()
 

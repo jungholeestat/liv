@@ -1,7 +1,7 @@
 ## nicu-threshold.R -- the threshold-CDF diagnostic, one job.
 ## =============================================================================
 ## Estimates F_T(z) = P(T <= z) at z = 30 under the latent threshold model, and
-## reports P(T > 30) = 1 - F_T(30).  Writes results/applications/nicu/routput/cdf-threshold.rds, which
+## reports P(T > 30) = 1 - F_T(30).  Writes results/application/routput/cdf-threshold.rds, which
 ## application/main/Summarize-Threshold.R reads.
 ##
 ## Single job, not an array: the estimator is one drc() call.  At the full sample

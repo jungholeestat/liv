@@ -6,13 +6,13 @@ REPLICATION FILES: NICU APPLICATION
 REPOSITORY PATHS
 All commands below run from the repository root. Application source is under
 application/. Cached and generated outputs are under
-results/applications/nicu/{routput,figures,parts,log}/. The shared helper
+results/application/{routput,figures,parts,log}/. The shared helper
 utils/project_paths.R resolves these paths; statistical calculations are unchanged.
 
 IMPORT STATUS
 The supplied synthetic CSV and Bounds-Est.RData cache are still pending import.
 Their intended paths are application/data/pa_data_overall_synthetic.csv and
-results/applications/nicu/routput/Bounds-Est.RData. The synthetic generator itself
+results/application/routput/Bounds-Est.RData. The synthetic generator itself
 requires confidential input data, so it cannot replace distribution of the CSV.
 
 This application contains the code and cached output used to reproduce the
@@ -46,8 +46,8 @@ appendix. Everything is estimated at both.
 The convention throughout is that the MAIN-TEXT value is written under the plain
 filename and the appendix value carries a suffix:
 
-    results/applications/nicu/routput/nicu-liv-output-lp.RData            epsilon = 0.02   (main text)
-    results/applications/nicu/routput/nicu-liv-output-lp-eps0.05.RData    epsilon = 0.05   (appendix)
+    results/application/routput/nicu-liv-output-lp.RData            epsilon = 0.02   (main text)
+    results/application/routput/nicu-liv-output-lp-eps0.05.RData    epsilon = 0.05   (appendix)
 
 which value is the main-text one is set once, by NICU_EPS_MAIN in application/estimation/common.R.
 
@@ -90,7 +90,7 @@ checks.
 
 All scripts assume the working directory is the repository root.
 Source paths are root-qualified, e.g. source("utils/utils.R"),
-and cache paths resolve under results/applications/nicu/routput/.
+and cache paths resolve under results/application/routput/.
 
 
 ================================================================================
@@ -113,7 +113,7 @@ LAYOUT
     application/main/                   Main-text figures and in-text numbers
     application/appendix/               Appendix figures
     application/data/                   Synthetic data and its generator
-    results/applications/nicu/routput/  Cached output; stored outside the source folder
+    results/application/routput/  Cached output; stored outside the source folder
 
 Every script is run FROM THE REPOSITORY ROOT, not from the directory it lives
 in: paths inside them are resolved from the repository root.
@@ -158,7 +158,7 @@ THE ESTIMATION PIPELINE
 
 Before the first LSF submission, create the log/output directories from the repository root:
 
-    mkdir -p results/applications/nicu/log results/applications/nicu/parts results/applications/nicu/routput
+    mkdir -p results/application/log results/application/parts results/application/routput
 
 Each stage is an array of independent elements. LSB_JOBINDEX selects the
 element, and defaults to 1, so every driver also runs standalone without a
@@ -172,9 +172,9 @@ defaults in common.R are the values used for the reported results.
     NICU_DATA     path to the CSV                        (application/data/pa_data_overall.csv)
     NICU_NSUB     subsample size, 0 = full data          (0)
     NICU_SEED     random seed                            (234343)
-    NICU_OUTDIR   where combined results are written     (results/applications/nicu/routput)
-    NICU_PARTDIR  where per-element parts are written    (results/applications/nicu/parts)
-    NICU_FIGDIR   where figures are written             (results/applications/nicu/figures)
+    NICU_OUTDIR   where combined results are written     (results/application/routput)
+    NICU_PARTDIR  where per-element parts are written    (results/application/parts)
+    NICU_FIGDIR   where figures are written             (results/application/figures)
     NICU_CHUNK    rows per prediction block              (4000)
     NICU_ABLOCK   a.out columns held at once             (2000)
 
@@ -187,7 +187,7 @@ Stage 1: bandwidth cross-validation -- OPTIONAL
     Rscript application/estimation/combine-cv.R
 
 Sweeps 21 bandwidths spanning 0.1 to 30 minutes for each of two variables, two
-truncation values and two estimators. Writes eight risk curves to results/applications/nicu/routput/.
+truncation values and two estimators. Writes eight risk curves to results/application/routput/.
 
 This stage is SUPPORTING ANALYSIS and is not required to reproduce any reported
 figure or number. Both reported bandwidths are fixed rather than selected: see
@@ -219,7 +219,7 @@ Threshold diagnostic
 
     bsub < application/estimation/threshold.sh         single job, roughly 80-90 minutes
 
-Writes results/applications/nicu/routput/cdf-threshold.rds. Independent of the three stages above: it does
+Writes results/application/routput/cdf-threshold.rds. Independent of the three stages above: it does
 not read their output and they do not read its.
 
 The estimator is a single drc() call at the two evaluation points c(min(z), 30),
@@ -232,7 +232,7 @@ Checking a completed run
 
     Rscript application/estimation/preview-results.R
 
-Reads everything in results/applications/nicu/routput/ and reports the bandwidth selections, both LIV
+Reads everything in results/application/routput/ and reports the bandwidth selections, both LIV
 curves and the complier class, exiting non-zero if anything is missing,
 non-finite or outside its logical range. The combine scripts likewise exit
 non-zero if any element is missing, so a partial run cannot be mistaken for a
@@ -261,7 +261,7 @@ application/estimation/other/  --  bounds and densities
 
 Independent of the pipeline above; each honors NICU_DATA (default
 application/data/pa_data_overall.csv) and NICU_OUTDIR (default
-results/applications/nicu/routput/).
+results/application/routput/).
 
   Bounds-Est.R
       ivmte-based bounds on the ATE, third-order spline MTE specification.
@@ -274,7 +274,7 @@ results/applications/nicu/routput/).
 
 
 ================================================================================
-results/applications/nicu/routput/  --  cached output
+results/application/routput/  --  cached output
 ================================================================================
 
 The figure and in-text scripts read from here, so all reported results can be
@@ -304,8 +304,8 @@ h and n.
 application/main/  --  main-text figures and in-text numbers
 ================================================================================
 
-These consume results/applications/nicu/routput/ only. Run from the repository root. Each figure script
-writes a PDF into results/applications/nicu/figures/.
+These consume results/application/routput/ only. Run from the repository root. Each figure script
+writes a PDF into results/application/figures/.
 
   Figure-2a.R
       Figure 2(a): LIV curve from the local polynomial estimator with a
@@ -337,7 +337,7 @@ writes a PDF into results/applications/nicu/figures/.
       P(T > 30), the share of the population whose latent threshold exceeds an
       excess travel time of 30 minutes. Reports 0.3242 (se 0.0039, 95% CI 0.3166
       to 0.3318), from F_T(30) = 0.6758. Prints the estimate and its interval and
-      writes results/applications/nicu/routput/cdf-threshold-summary.csv.
+      writes results/application/routput/cdf-threshold-summary.csv.
 
       Usage: Rscript application/main/Summarize-Threshold.R [path/to/cdf-threshold.rds]
 
@@ -365,7 +365,7 @@ END-TO-END REPRODUCTION ORDER
 ================================================================================
 
 If you only want the reported figures and numbers, skip to step 3: the cached
-objects in results/applications/nicu/routput/ are sufficient.
+objects in results/application/routput/ are sufficient.
 
 1. Run commands from the repository root. Place the confidential CSV at
    application/data/pa_data_overall.csv or set NICU_DATA to its path.
@@ -399,7 +399,7 @@ objects in results/applications/nicu/routput/ are sufficient.
      Rscript application/appendix/Figure-2b-eps0.05.R
      Rscript application/appendix/MCC-InText-Results-eps0.05.R
 
-   Figures are written to results/applications/nicu/figures/.
+   Figures are written to results/application/figures/.
 
 
 ================================================================================
