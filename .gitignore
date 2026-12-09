@@ -23,5 +23,5 @@
 !/results/simulations/simu4_supp_S522/average_interval_length.pdf
 
 # Imported application reference results remain tracked.
-/results/applications/nicu/parts/
-/results/applications/nicu/routput/*-synthetic*
+/results/application/parts/
+/results/application/routput/*-synthetic*

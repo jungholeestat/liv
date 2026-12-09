@@ -22,12 +22,12 @@
 
 ### -- NOTE: log/ must already exist at SUBMIT time -- LSF opens these files
 ### -- itself and will not create the directory.  Run once, before any bsub:
-### --     mkdir -p results/applications/nicu/log results/applications/nicu/parts results/applications/nicu/routput
+### --     mkdir -p results/application/log results/application/parts results/application/routput
 ### -- output/error (%J = job id, %I = array index; written at job END, use bpeek) --
-#BSUB -o results/applications/nicu/log/est-lp-%J-%I.out
-#BSUB -e results/applications/nicu/log/est-lp-%J-%I.err
+#BSUB -o results/application/log/est-lp-%J-%I.out
+#BSUB -e results/application/log/est-lp-%J-%I.err
 
-mkdir -p results/applications/nicu/log results/applications/nicu/parts results/applications/nicu/routput
+mkdir -p results/application/log results/application/parts results/application/routput
 
 # Keep BLAS/OpenMP single-threaded so they do not oversubscribe against ranger
 # (which is pinned to LSB_DJOB_NUMPROC inside the application selection of utils/utils.R).

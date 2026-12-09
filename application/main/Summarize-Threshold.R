@@ -1,13 +1,13 @@
 source("utils/project_paths.R")
-nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("applications", "nicu", "routput"))
-nicu_figdir <- Sys.getenv("NICU_FIGDIR", liv_results("applications", "nicu", "figures"))
+nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("application", "routput"))
+nicu_figdir <- Sys.getenv("NICU_FIGDIR", liv_results("application", "figures"))
 
 ## Summarize-Threshold.R
 ## Report the threshold-CDF diagnostic saved by nicu-threshold.R: the share of
 ## the population whose latent threshold exceeds an excess travel time of 30.
 ##
 ## Usage:  Rscript application/main/Summarize-Threshold.R [path/to/cdf-threshold.rds]
-##         (defaults to results/applications/nicu/routput/cdf-threshold.rds, relative to the repository root)
+##         (defaults to results/application/routput/cdf-threshold.rds, relative to the repository root)
 
 args <- commandArgs(TRUE)
 path <- if (length(args)) args[1] else file.path(nicu_outdir, "cdf-threshold.rds")

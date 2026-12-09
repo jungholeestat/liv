@@ -1,6 +1,6 @@
 ## preview-results.R -- read back everything the pipeline produced and check it.
 ## =============================================================================
-##     Rscript preview-results.R              # reads results/applications/nicu/routput/
+##     Rscript preview-results.R              # reads results/application/routput/
 ##     Rscript preview-results.R <dir>
 ##
 ## Reports, per epsilon: the cross-validation risk curves and where each selection

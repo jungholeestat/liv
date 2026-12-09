@@ -10,8 +10,8 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 | `simulations/` | Scripts for the four simulations |
 | `application/` | NICU estimation, reporting, configuration, and input-data instructions |
 | `results/simulations/` | Imported simulation reference results, figure PDFs, and driver outputs |
-| `results/applications/nicu/routput/` | Imported application reference caches and estimation outputs |
-| `results/applications/nicu/figures/` | Application figures |
+| `results/application/routput/` | Imported application reference caches and estimation outputs |
+| `results/application/figures/` | Application figures |
 
 **Run all commands from the repository root**, the directory containing this README. The shared `utils/project_paths.R` helper resolves paths from that directory. 
 

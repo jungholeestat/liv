@@ -60,7 +60,7 @@ h_tag   <- function(h) gsub("[.]", "p", sprintf("%05.2f", h))
 ## ---- stage 2, local-polynomial chain -----------------------------------------
 ## The local-polynomial bandwidth is fixed rather than cross-validated.  Its
 ## cross-validation risk has no interior minimum over the grid swept in stage 1
-## (see results/applications/nicu/routput/nicu-liv-cv-*-local-*.RData), so the criterion returns whichever
+## (see results/application/routput/nicu-liv-cv-*-local-*.RData), so the criterion returns whichever
 ## ceiling the grid offers rather than an optimum.  h is therefore set on
 ## substantive grounds, in minutes of differential travel time.
 NICU_H_LP <- as.numeric(Sys.getenv("NICU_H_LP", "12"))
@@ -76,8 +76,8 @@ nicu_cfg <- function() {
     data    = Sys.getenv("NICU_DATA", liv_path("application", "data", "pa_data_overall.csv")),
     nsub    = as.integer(Sys.getenv("NICU_NSUB", "0")),
     seed    = as.integer(Sys.getenv("NICU_SEED", "234343")),
-    outdir  = Sys.getenv("NICU_OUTDIR", liv_results("applications", "nicu", "routput")),
-    partdir = Sys.getenv("NICU_PARTDIR", liv_results("applications", "nicu", "parts")),
+    outdir  = Sys.getenv("NICU_OUTDIR", liv_results("application", "routput")),
+    partdir = Sys.getenv("NICU_PARTDIR", liv_results("application", "parts")),
     method  = Sys.getenv("NICU_METHOD", "lp"),
     idx     = idx,
     ## max(1L, NA_integer_) is NA, not 1 -- guard the NA before taking the max.

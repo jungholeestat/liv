@@ -4,8 +4,8 @@ library(np)
 
 rm(list=ls())
 source("utils/project_paths.R")
-nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("applications", "nicu", "routput"))
-nicu_figdir <- Sys.getenv("NICU_FIGDIR", liv_results("applications", "nicu", "figures"))
+nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("application", "routput"))
+nicu_figdir <- Sys.getenv("NICU_FIGDIR", liv_results("application", "figures"))
 
 ## ------------------------------------------------------------
 ## 1) Conditional density estimation:  pi(z | X)
