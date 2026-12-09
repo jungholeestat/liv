@@ -63,7 +63,7 @@ The rerun used R 4.3.2, the unchanged S5.1 functions, the original seeds, the 40
 
 The other 84 CSV values agree with the historical PDF within its coordinate precision. This targeted rerun covers Plug-in and LP at alpha = 0.02, 0.03 and 0.04; Smooth and the remaining alpha values were not freshly rerun. The PDF discrepancy is resolved in favor of the CSV for the three LP cells, while its historical cause remains unknown. The original plotting script saved `rmses` but plotted a separate `rmse20000` object without showing a file-loading step.
 
-The [rerun record](simulation/routputs/simu2_supp_S51/validation_n20000_alpha002_004/README.md) documents settings, comparison tables, raw replication estimates and the R session. Reproduce it with `Rscript simulations/validation/simu2_n20000_alpha002_004.R 6` from the repository root. The production simulation driver and estimators were not modified.
+Reproduce the targeted check with `Rscript simulations/validation/simu2_n20000_alpha002_004.R 6` from the repository root. The production simulation driver and estimators were not modified.
 
 ## Application reference results
 
