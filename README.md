@@ -9,7 +9,8 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 | `utils/` | Shared estimators, dependency installation, filesystem paths, and reference scripts |
 | `simulations/` | Scripts for the four simulations |
 | `application/` | NICU estimation, reporting, configuration, and input-data instructions |
-| `results/simulations/` | Imported simulation reference results, figure PDFs, and driver outputs |
+| `results/simulation/figures/` | Imported and generated simulation figures |
+| `results/simulation/routputs/` | Simulation-specific reference data and generated outputs |
 | `results/application/routput/` | Imported application reference caches and estimation outputs |
 | `results/application/figures/` | Application figures |
 
@@ -31,10 +32,10 @@ All four simulation and the NICU estimation scripts load `utils/utils.R` and sel
 
 | Driver | Paper location | Experiment | Output directory |
 |---|---|---|---|
-| `simulations/simu1_main_S7.R` | Main Section 7, Figure 1 | LIV versus misspecified projection | `results/simulations/simu1_main_S7/` |
-| `simulations/simu2_supp_S51.R` | Supplement S5.1, Figure S1 | Dose-response derivative: DR versus plug-in | `results/simulations/simu2_supp_S51/` |
-| `simulations/simu3_supp_S521.R` | Supplement S5.2.1, Figure S2 | Derivative confidence intervals | `results/simulations/simu3_supp_S521/` |
-| `simulations/simu4_supp_S522.R` | Supplement S5.2.2, Figure S3 | LIV confidence intervals | `results/simulations/simu4_supp_S522/` |
+| `simulations/simu1_main_S7.R` | Main Section 7, Figure 1 | LIV versus misspecified projection | `results/simulation/routputs/simu1_main_S7/` |
+| `simulations/simu2_supp_S51.R` | Supplement S5.1, Figure S1 | Dose-response derivative: DR versus plug-in | `results/simulation/routputs/simu2_supp_S51/` |
+| `simulations/simu3_supp_S521.R` | Supplement S5.2.1, Figure S2 | Derivative confidence intervals | `results/simulation/routputs/simu3_supp_S521/` |
+| `simulations/simu4_supp_S522.R` | Supplement S5.2.2, Figure S3 | LIV confidence intervals | `results/simulation/routputs/simu4_supp_S522/` |
 
 ## NICU application
 

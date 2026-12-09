@@ -1,15 +1,15 @@
 # Results
 
-Generated simulation outputs go under `results/simulations/<simulation-name>/`. Each driver creates its own directory.
+Generated simulation outputs go under `results/simulation/routputs/<simulation-name>/`. Figures from all drivers go directly under `results/simulation/figures/`.
 
 ## Imported simulation reference results
 
 | Directory | Files | Saved object |
 |---|---|---|
-| `simulations/simu1_main_S7/` | `rmse_n5000.rds`, `rmse_n20000.rds` | Numeric 3-by-30 RMSE matrix, with method row names and alpha column names |
-| `simulations/simu2_supp_S51/` | `rmse_n2000.csv` | Original 3-by-27 RMSE table; rows Plug-in, LP, Smooth; columns alpha = 0.02 through 0.28 in steps of 0.01 |
-| `simulations/simu3_supp_S521/` | `results_n500.rds` through `results_n5000.rds`, in steps of 500 | Original Simu3 result lists, including raw estimates, standard errors, bandwidth pilots, and summaries |
-| `simulations/simu4_supp_S522/` | `results_n500.rds` through `results_n5000.rds`, in steps of 500 | Original Simu4 result lists, including raw ratio components, standard errors, bandwidth pilots, and summaries |
+| `routputs/simu1_main_S7/` | `rmse_n5000.rds`, `rmse_n20000.rds` | Numeric 3-by-30 RMSE matrix, with method row names and alpha column names |
+| `routputs/simu2_supp_S51/` | `rmse_n2000.csv` | Original 3-by-27 RMSE table; rows Plug-in, LP, Smooth; columns alpha = 0.02 through 0.28 in steps of 0.01 |
+| `routputs/simu3_supp_S521/` | `results_n500.rds` through `results_n5000.rds`, in steps of 500 | Original Simu3 result lists, including raw estimates, standard errors, bandwidth pilots, and summaries |
+| `routputs/simu4_supp_S522/` | `results_n500.rds` through `results_n5000.rds`, in steps of 500 | Original Simu4 result lists, including raw ratio components, standard errors, bandwidth pilots, and summaries |
 
 The two main-paper matrices were converted from `simu6rmse5000.csv` and `simu6rmse20000.csv`. Historical Simu6 is now `simu1_main_S7`. Numeric values and row/column names are preserved exactly on CSV-to-RDS readback. These files contain aggregate RMSEs, not replication-level estimates. The original RMSE calculation excludes individual squared errors above 10 and then averages pointwise RMSEs over the evaluation grid. All 57 uploaded values at n=5,000 and alpha=0.01 through 0.19 match the complete earlier original/unified runs at CSV precision; the other 123 values have not been independently regenerated.
 
@@ -20,9 +20,9 @@ The twenty supplementary files are byte-for-byte copies of the uploaded `simu3_r
 For example, from the repository root:
 
 ```r
-rmse_main <- readRDS("results/simulations/simu1_main_S7/rmse_n5000.rds")
-simu3 <- readRDS("results/simulations/simu3_supp_S521/results_n500.rds")
-simu4 <- readRDS("results/simulations/simu4_supp_S522/results_n500.rds")
+rmse_main <- readRDS("results/simulation/routputs/simu1_main_S7/rmse_n5000.rds")
+simu3 <- readRDS("results/simulation/routputs/simu3_supp_S521/results_n500.rds")
+simu4 <- readRDS("results/simulation/routputs/simu4_supp_S522/results_n500.rds")
 ```
 
 The drivers still perform estimation rather than loading these reference files. Main-paper runs currently write CSV summaries; their imported RDS counterparts are supplied separately. Keep experimental runs separate from the imported results to avoid overwriting reference files. Other generated simulation outputs remain ignored by Git; the reference RDS files and the specific imported PDFs and CSV below are allowed.
@@ -31,15 +31,15 @@ The drivers still perform estimation rather than loading these reference files. 
 
 All seven PDFs are byte-for-byte copies of the supplied files, renamed to the current study and output conventions. Figure S1 retains separate sample-size panels; Figure S2 and S3 retain separate coverage and interval-length panels. No combined `FigS1.pdf`, `FigS2.pdf`, or `FigS3.pdf` was constructed during import.
 
-| Supplied filename | Path under `results/simulations/` | Paper figure |
+| Supplied filename | Path under `results/simulation/` | Paper figure |
 |---|---|---|
-| `simu6_rmse(2).pdf` | `simu1_main_S7/Fig1.pdf` | Figure 1, both sample sizes |
-| `simu1_n2000(1).pdf` | `simu2_supp_S51/FigS1_n2000.pdf` | Figure S1, n = 2000 |
-| `simu1_n20000(1).pdf` | `simu2_supp_S51/FigS1_n20000.pdf` | Figure S1, n = 20000 |
-| `simu3_avg_cover(2).pdf` | `simu3_supp_S521/average_coverage.pdf` | Figure S2, coverage |
-| `simu3_avg_length(2).pdf` | `simu3_supp_S521/average_interval_length.pdf` | Figure S2, interval length |
-| `simu4_avg_cover(1).pdf` | `simu4_supp_S522/average_coverage.pdf` | Figure S3, coverage |
-| `simu4_avg_length(2).pdf` | `simu4_supp_S522/average_interval_length.pdf` | Figure S3, interval length |
+| `simu6_rmse(2).pdf` | `figures/Fig1.pdf` | Figure 1, both sample sizes |
+| `simu1_n2000(1).pdf` | `figures/FigS1_n2000.pdf` | Figure S1, n = 2000 |
+| `simu1_n20000(1).pdf` | `figures/FigS1_n20000.pdf` | Figure S1, n = 20000 |
+| `simu3_avg_cover(2).pdf` | `figures/simu3_supp_S521_average_coverage.pdf` | Figure S2, coverage |
+| `simu3_avg_length(2).pdf` | `figures/simu3_supp_S521_average_interval_length.pdf` | Figure S2, interval length |
+| `simu4_avg_cover(1).pdf` | `figures/simu4_supp_S522_average_coverage.pdf` | Figure S3, coverage |
+| `simu4_avg_length(2).pdf` | `figures/simu4_supp_S522_average_interval_length.pdf` | Figure S3, interval length |
 
 Validation compared the PDFs' vector line coordinates, method colors and labels, and sample-size/alpha grids with the reference results. All 180 main-paper RMSE points agree with the two saved matrices. All 80 Simu3/Simu4 coverage and interval-length points agree with values recomputed from the twenty saved replication-level caches, using the current Smooth-only trimming rule for Simu4 length. The largest fitted-coordinate discrepancy is below 0.007 PDF points, consistent with the PDFs' coordinate rounding. All seven files were also rendered and visually inspected. This checks consistency with saved results, not a fresh Monte Carlo rerun.
 
