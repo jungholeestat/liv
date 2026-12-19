@@ -11,9 +11,3 @@ liv_root <- local({
 liv_path <- function(...) file.path(liv_root(), ...)
 
 liv_results <- function(...) liv_path("results", ...)
-
-liv_ensure_dir <- function(path) {
-  dir.create(path, recursive = TRUE, showWarnings = FALSE)
-  if (!dir.exists(path)) stop("Could not create directory: ", path)
-  invisible(path)
-}

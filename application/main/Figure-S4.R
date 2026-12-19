@@ -66,7 +66,6 @@ p2 <- ggplot(df_marg, aes(x = z, y = density)) +
   ) + theme_bw()
 
 if (interactive()) print(p2)
-liv_ensure_dir(nicu_figdir)
 ggsave(file.path(nicu_figdir, "Figure-S4a.pdf"), p1, width = 5, height = 4)
 ggsave(file.path(nicu_figdir, "Figure-S4b.pdf"), p2, width = 5, height = 4)
 

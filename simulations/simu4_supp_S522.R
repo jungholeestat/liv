@@ -34,8 +34,6 @@ stopifnot(all(ns >= 30), M >= 1, D >= 2, B_bw >= 1, B_bw == floor(B_bw),
 
 out_dir <- liv_results("simulation", "routputs", "simu4_supp_S522")
 fig_dir <- liv_results("simulation", "figures")
-liv_ensure_dir(out_dir)
-liv_ensure_dir(fig_dir)
 
 # For a small trial run, edit the settings above, for example:
 # ns <- 500; M <- 2; D <- 9; n_workers <- 1

@@ -5,8 +5,6 @@ rm(list=ls())
 source("utils/project_paths.R")
 nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("application", "routput"))
 
-liv_ensure_dir(nicu_outdir)
-
 set.seed(234343)
   	
 data <- read.csv(Sys.getenv("NICU_DATA", liv_path("application", "data", "pa_data_overall.csv")))

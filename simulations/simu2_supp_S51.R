@@ -8,8 +8,6 @@ use_liv_utils("simu2_supp_S51")
 
 out_dir <- liv_results("simulation", "routputs", "simu2_supp_S51")
 fig_dir <- liv_results("simulation", "figures")
-liv_ensure_dir(out_dir)
-liv_ensure_dir(fig_dir)
 library(foreach)
 library(doParallel)
 library(ggplot2)

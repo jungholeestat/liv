@@ -12,8 +12,6 @@ use_liv_utils("simu1_main_S7")
 
 out_dir <- liv_results("simulation", "routputs", "simu1_main_S7")
 fig_dir <- liv_results("simulation", "figures")
-liv_ensure_dir(out_dir)
-liv_ensure_dir(fig_dir)
 
 alphas = seq(from = 0.01, to = 0.3, by=0.01)
 nsim = 100

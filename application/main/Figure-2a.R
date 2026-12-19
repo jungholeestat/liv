@@ -34,6 +34,5 @@ p1 <- ggplot(results_lp, aes(x = z.out, y = y.a)) +
  ylim(c(-0.01, .06)) 
     
 if (interactive()) print(p1)
-liv_ensure_dir(nicu_figdir)
 ggsave(file.path(nicu_figdir, "Figure-2a.pdf"), p1, width = 5, height = 4)
 
