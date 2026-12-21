@@ -1,38 +1,38 @@
-rm(list=ls())
-
-source(file.path("utils", "project_paths.R"))
 
 library(foreach)
 library(doParallel)
 library(ggplot2)
 
-utils_file <- liv_path("utils", "utils.R")
-source(utils_file)
+source(file.path("utils", "project_paths.R"))
+source(liv_path("utils", "utils.R"))
 use_liv_utils("simu1_main_S7")
 
 out_dir <- liv_results("simulation", "routputs", "simu1_main_S7")
 fig_dir <- liv_results("simulation", "figures")
 
-alphas = seq(from = 0.01, to = 0.3, by=0.01)
-nsim = 100
-n_values = c(5000, 20000)
-beta = c(0.2, 0.2, 0.3, -0.1)
+# data generating process
+nsim <- 100
+ns <- c(5000, 20000)
+
+alphas <- seq(from = 0.01, to = 0.3, by=0.01)
+beta <- c(0.2, 0.2, 0.3, -0.1)
+
+z.out <- simulate_data(521, beta, 500)$z
 
 thre <- 0.1
-z.out <- simulate_data(521, beta, 500)$z
-lb = quantile(z.out, thre)
-ub = quantile(z.out, 1-thre)
-idx = which(z.out >= lb & z.out <= ub)
+lb <- quantile(z.out, thre); ub <- quantile(z.out, 1-thre)
+idx <- which(z.out >= lb & z.out <= ub)
 z.out <- sort(z.out[idx])
 
 true_num.out <- z.out^2 - 0.5*z.out
 true_den.out <- rep(1, length(z.out))
 true.out <- true_num.out/true_den.out
+
 psi_true <- 1/6
 
 # parallel setup
 n_workers <- max(1, detectCores()-1)
-myCluster = makeCluster(n_workers, type="PSOCK")
+myCluster <- makeCluster(n_workers, type="PSOCK")
 registerDoParallel(myCluster)
 clusterExport(myCluster, "utils_file")
 
@@ -45,13 +45,12 @@ clusterEvalQ(myCluster, {
   use_liv_utils("simu1_main_S7", envir = .GlobalEnv)
 })
 
-rmse_results = list()
-t0 = proc.time()[3]
+rmse_results <- list()
 
-for (n in n_values) {
+for (n in ns) {
   message('Running n = ', n)
 
-  rmses = foreach(alpha = alphas, .combine = 'cbind') %dopar%{
+  rmses <- foreach(alpha = alphas, .combine = 'cbind') %dopar%{
     spliv_estimates = npliv_lp_estimates = npliv_smooth_estimates =
       matrix(0, nrow=nsim, ncol=length(z.out))
 
@@ -68,7 +67,7 @@ for (n in n_values) {
       x = x[order_z, , drop=FALSE]
       z = z[order_z]
 
-      # delta_pi, Delta_lambda, Delta_mu ~ N(n^{-alpha}, n^{-2 alpha})
+      # delta_pi, delta_lambda, delta_mu ~ N(n^{-alpha}, n^{-2 alpha})
       delta_pi = rnorm(1, n^(-alpha), n^(-alpha))
       delta_pi = max(-1, min(1, delta_pi))
       delta_lambda = rnorm(1, n^(-alpha), n^(-alpha))
@@ -112,22 +111,20 @@ for (n in n_values) {
 }
 
 stopCluster(myCluster)
-t1 = proc.time()[3]
-print(paste('time elapsed:', round(t1-t0,2), 'seconds'))
-print(paste('projection target psi:', psi_true))
 
 # Plot RMSE versus alpha for both sample sizes (main-text Figure 1).
-data_plot = do.call(rbind, lapply(names(rmse_results), function(nn) {
+data_plot <- do.call(rbind, lapply(names(rmse_results), function(nn) {
   mat = rmse_results[[nn]]
   data.frame(
     alpha = rep(alphas, each=nrow(mat)),
     RMSE = c(mat),
     Method = rep(rownames(mat), times=length(alphas)),
-    n = factor(as.integer(nn), levels=n_values)
+    n = factor(as.integer(nn), levels=ns)
   )
 }))
 
-p = ggplot(data_plot, aes(x=alpha, y=RMSE, color=Method, group=Method)) +
+# Plot
+p <- ggplot(data_plot, aes(x=alpha, y=RMSE, color=Method, group=Method)) +
   geom_line(linewidth=1) +
   geom_point(size=1.5) +
   facet_wrap(~n, nrow=1, scales='free_y', labeller=label_both) +

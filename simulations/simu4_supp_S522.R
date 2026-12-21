@@ -1,19 +1,20 @@
-rm(list = ls())
-
-source(file.path("utils", "project_paths.R"))
 
 library(parallel)
 library(ggplot2)
 library(grid)
 
-utils_path <- normalizePath(liv_path("utils", "utils.R"), mustWork = TRUE)
-source(utils_path)
+source(file.path("utils", "project_paths.R"))
+source(liv_path("utils", "utils.R"))
+
 use_liv_utils("simu4_supp_S522")
 
+out_dir <- liv_results("simulation", "routputs", "simu4_supp_S522")
+fig_dir <- liv_results("simulation", "figures")
+
 ######## 1. settings ########
+sim <- 4
 
 seed <- 521
-sim <- 4
 ns <- seq(500, 5000, by = 500)
 M <- 500
 B_bw <- 10  # Independent pilot datasets for bandwidth selection.
@@ -29,18 +30,6 @@ npts_int <- 501
 hs4 <- seq(0.3, 1.5, by = 0.02)
 smooth4 <- "boundary_gaussian"  # Or "epanechnikov", with h <= 0.10.
 
-stopifnot(all(ns >= 30), M >= 1, D >= 2, B_bw >= 1, B_bw == floor(B_bw),
-            n_workers >= 1, smooth4 %in% c("boundary_gaussian", "epanechnikov"))
-
-out_dir <- liv_results("simulation", "routputs", "simu4_supp_S522")
-fig_dir <- liv_results("simulation", "figures")
-
-# For a small trial run, edit the settings above, for example:
-# ns <- 500; M <- 2; D <- 9; n_workers <- 1
-# hs4 <- c(0.4, 0.9, 1.4); B_bw <- 2
-
-# Trim the evaluation grid, not the observations used for fitting.
-# Keep the boundary correction, LP fit and integration rule from the last version.
 z_grid4 <- seq(thre, 1 - thre, length.out = D)
 
 ######## 2. bandwidth selection averaged over independent pilots ########

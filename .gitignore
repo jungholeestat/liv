@@ -28,3 +28,4 @@
 # Imported application reference results remain tracked.
 /results/application/parts/
 /results/application/routput/*-synthetic*
+.Rproj.user

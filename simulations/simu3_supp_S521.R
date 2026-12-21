@@ -1,14 +1,14 @@
-rm(list = ls())
-
-source(file.path("utils", "project_paths.R"))
 
 library(parallel)
 library(ggplot2)
 library(grid)
 
-utils_path <- normalizePath(liv_path("utils", "utils.R"), mustWork = TRUE)
-source(utils_path)
+source(file.path("utils", "project_paths.R"))
+source(liv_path("utils", "utils.R"))
 use_liv_utils("simu3_supp_S521")
+
+out_dir <- liv_results("simulation", "routputs", "simu3_supp_S521")
+fig_dir <- liv_results("simulation", "figures")
 
 ######## 1. settings ########
 
@@ -31,15 +31,6 @@ hs3 <- seq(0.02, 2, by = 0.02)
 stopifnot(all(ns >= 30), M >= 1, D >= 2, B_bw >= 1, B_bw == floor(B_bw),
             n_workers >= 1)
 
-out_dir <- liv_results("simulation", "routputs", "simu3_supp_S521")
-fig_dir <- liv_results("simulation", "figures")
-
-# For a small trial run, edit the settings above, for example:
-# ns <- 500; M <- 2; D <- 9; n_workers <- 1
-# hs3 <- c(0.4, 0.9, 1.6); B_bw <- 2
-
-# Trim the evaluation grid, not the observations used for fitting.
-# Keep the boundary correction, LP fit and integration rule from the last version.
 beta_pi <- c(0.1, 0.1, -0.1, 0.2)
 bounds3 <- -0.8 + sqrt(1 + sum(beta_pi^2))*qnorm(c(thre, 1 - thre))
 a_grid3 <- seq(bounds3[1], bounds3[2], length.out = D)
@@ -90,6 +81,7 @@ run_one_pilot <- function(b, sim, n, seed_n, a_grid, truths,
 select_bandwidths <- function(sim, n, seed_n, a_grid, truths,
                               hs_lp, hs_sm, support, kernel, B_bw, cl = NULL) {
   cat("Selecting bandwidths from", B_bw, "independent pilots at n =", n, "\n")
+  
   if (is.null(cl)) {
     pilots <- lapply(seq_len(B_bw), run_one_pilot, sim = sim, n = n,
                       seed_n = seed_n, a_grid = a_grid, truths = truths,
@@ -99,12 +91,13 @@ select_bandwidths <- function(sim, n, seed_n, a_grid, truths,
                          seed_n = seed_n, a_grid = a_grid, truths = truths,
                          hs_lp = hs_lp, hs_sm = hs_sm, support = support, kernel = kernel)
   }
+  
   bandwidths <- search <- list()
+  
   for (method in c("LP", "Smooth")) {
     hs <- if (method == "LP") hs_lp else hs_sm
     mses_by_pilot <- lapply(pilots, function(res) res[[method]]$mses)
-    # Average the MSE curves BEFORE choosing h, not the individual minimizers.
-    # A failed candidate stays Inf; do not discard the pilots where it failed.
+    
     mses <- Reduce("+", mses_by_pilot)/B_bw
     if (any(colSums(is.finite(mses)) == 0)) stop("No valid pilot bandwidth for ", method)
     chosen <- apply(mses, 2, which.min)
@@ -123,7 +116,6 @@ select_bandwidths <- function(sim, n, seed_n, a_grid, truths,
 ######## 3. one Monte Carlo replication ########
 
 run_one_rep <- function(m, sim, n, seed_n, a_grid, bandwidths, support, kernel) {
-  # Explicit seed per replication makes results independent of worker count.
   RNGkind("Mersenne-Twister", "Inversion", "Rejection")
   dat <- simulation_data(sim, seed_n + m, n)
   results <- list()
@@ -248,11 +240,11 @@ p_length <- ggplot(plot_data, aes(x = n, y = avg_length, color = method, group =
   labs(x = "n", y = "Average interval length", color = "Method") +
   theme_minimal(base_size = 16)
 
-# No axis caps or removal of large finite values.
 ggsave(file.path(fig_dir, "simu3_supp_S521_average_coverage.pdf"),
         p_cov, width = 7, height = 7)
 ggsave(file.path(fig_dir, "simu3_supp_S521_average_interval_length.pdf"),
         p_length, width = 7, height = 7)
+
 
 pdf(file.path(out_dir, "FigS2.pdf"), width = 14, height = 7)
 grid.newpage()
