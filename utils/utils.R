@@ -263,46 +263,6 @@ liv_utils <- local({
       list(numer=colMeans(num_fold), denom=colMeans(den_fold))
     }
 
-    estthetah_numer_simu = function(y, z, x, h, z.eval, muhat, pihat,
-                                    kernelfun, npts_int=100){
-      # A dummy denominator nuisance is enough because only numer is returned.
-      dummy_lambda = function(xx, zz) rep(0, length(zz))
-      prep = prepare_smooth_simu(y=y, a=rep(0,length(y)), z=z, x=x,
-                                 muhat=muhat, pihat=pihat,
-                                 lambdahat=dummy_lambda, z.eval=z.eval,
-                                 npts_int=npts_int)
-      eval_smooth_precomp(prep, h=h, kernelfun=kernelfun)$numer
-    }
-
-    estthetah_denom_simu = function(a, z, x, h, z.eval, lambdahat, pihat,
-                                    kernelfun, npts_int=100){
-      # A dummy numerator nuisance is enough because only denom is returned.
-      dummy_mu = function(xx, zz) rep(0, length(zz))
-      prep = prepare_smooth_simu(y=rep(0,length(a)), a=a, z=z, x=x,
-                                 muhat=dummy_mu, pihat=pihat,
-                                 lambdahat=lambdahat, z.eval=z.eval,
-                                 npts_int=npts_int)
-      eval_smooth_precomp(prep, h=h, kernelfun=kernelfun)$denom
-    }
-
-    dctseff_numer_simu = function(y, z, x, muhat, pihat, n_pts=100, z.out, h,
-                                  split_index=NULL){
-      dummy_lambda = function(xx, zz) rep(0, length(zz))
-      prep = prepare_lp_simu(y=y, a=rep(0,length(y)), z=z, x=x,
-                             muhat=muhat, pihat=pihat, lambdahat=dummy_lambda,
-                             n_pts=n_pts, split_index=split_index)
-      eval_lp_precomp(prep, z.out=z.out, h=h)$numer
-    }
-
-    dctseff_denom_simu = function(a, z, x, lambdahat, pihat, n_pts=100, z.out, h,
-                                  split_index=NULL){
-      dummy_mu = function(xx, zz) rep(0, length(zz))
-      prep = prepare_lp_simu(y=rep(0,length(a)), a=a, z=z, x=x,
-                             muhat=dummy_mu, pihat=pihat, lambdahat=lambdahat,
-                             n_pts=n_pts, split_index=split_index)
-      eval_lp_precomp(prep, z.out=z.out, h=h)$denom
-    }
-
     npliv_dr_simu = function(y, z, a, x, n_pts=100, z.out, muhat, pihat,
                              lambdahat, true.out,
                              bws=seq(from=0.02, to=1.5, by=0.01)){
@@ -431,10 +391,6 @@ liv_utils <- local({
       sq_errors = sweep(estimates, 2, true, "-")^2
 
       return(mean(sqrt(colMeans(sq_errors))))
-    }
-
-    expit = function(x){
-      return(1/(1 + exp(-x)))
     }
 
     meanY_hat = function(beta1, beta2, epsilon){
@@ -1097,13 +1053,6 @@ liv_utils <- local({
       out
     }
 
-    .ranger_p1 <- function(pred) {
-      if (!is.matrix(pred)) return(pred)
-      if ("1" %in% colnames(pred)) return(pred[, "1"])
-      ## Degenerate fold: only one class was observed, so P(Y = 1) is 0 or 1.
-      rep(if (identical(colnames(pred), "0")) 0 else 1, nrow(pred))
-    }
-
     SL.ranger.mc <- function(Y, X, newX, family, obsWeights,
                              num.trees = 500, mtry = floor(sqrt(ncol(X))),
                              write.forest = TRUE,
@@ -1125,10 +1074,6 @@ liv_utils <- local({
       fit <- list(object = fit, num.threads = num.threads, verbose = verbose)
       class(fit) <- "SL.ranger.mc"
       list(pred = pred, fit = fit)
-    }
-
-    SL.gam.new <- function(..., cts.num = 5) {
-      SL.gam(..., cts.num = 5)
     }
 
     smooth_est = function(y, a, x, a.out, h, nsplits = 2,
