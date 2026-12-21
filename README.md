@@ -9,7 +9,7 @@ Code for *Nonparametric Estimation of Local Treatment Effects with Continuous In
 | `utils/` | Shared estimators, dependency installation, filesystem paths, and reference scripts |
 | `simulations/` | Scripts for the four simulations |
 | `application/` | NICU estimation, reporting, configuration, and input-data instructions |
-| `results//` | csv/rds files and figures |
+| `results/` | csv/rds files and figures |
 
 ## Setup
 
