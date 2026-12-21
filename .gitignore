@@ -19,7 +19,8 @@
 !/results/simulation/routputs/simu2_supp_S51/
 !/results/simulation/routputs/simu3_supp_S521/
 !/results/simulation/routputs/simu4_supp_S522/
-!/results/simulation/routputs/simu1_main_S7/*.rds
+!/results/simulation/routputs/simu1_main_S7/rmse_n5000.csv
+!/results/simulation/routputs/simu1_main_S7/rmse_n20000.csv
 !/results/simulation/routputs/simu2_supp_S51/rmse_n2000.csv
 !/results/simulation/routputs/simu2_supp_S51/rmse_n20000.csv
 !/results/simulation/routputs/simu3_supp_S521/*.rds
