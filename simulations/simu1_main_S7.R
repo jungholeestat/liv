@@ -4,7 +4,8 @@ library(doParallel)
 library(ggplot2)
 
 source(file.path("utils", "project_paths.R"))
-source(liv_path("utils", "utils.R"))
+utils_file <- liv_path("utils", "utils.R")
+source(utils_file)
 use_liv_utils("simu1_main_S7")
 
 out_dir <- liv_results("simulation", "routputs", "simu1_main_S7")
@@ -24,11 +25,7 @@ lb <- quantile(z.out, thre); ub <- quantile(z.out, 1-thre)
 idx <- which(z.out >= lb & z.out <= ub)
 z.out <- sort(z.out[idx])
 
-true_num.out <- z.out^2 - 0.5*z.out
-true_den.out <- rep(1, length(z.out))
-true.out <- true_num.out/true_den.out
-
-psi_true <- 1/6
+true.out <- z.out^2 - 0.5*z.out
 
 # parallel setup
 n_workers <- max(1, detectCores()-1)
@@ -37,10 +34,6 @@ registerDoParallel(myCluster)
 clusterExport(myCluster, "utils_file")
 
 clusterEvalQ(myCluster, {
-  library(foreach)
-  library(doParallel)
-  library(MASS)
-  library(KernSmooth)
   source(utils_file)
   use_liv_utils("simu1_main_S7", envir = .GlobalEnv)
 })

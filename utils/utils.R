@@ -112,9 +112,7 @@ liv_utils <- local({
 
         # At delta_pi = 0 this equals the true density.
         # It remains positive for delta_pi in [-1, 1].
-        ans <- 1 +
-          0.5 * (1 + delta_pi) *
-          tanh(x[, 1]) * (z - 0.5)
+        ans <- 1 + 0.5 * (1 + delta_pi) * tanh(x[, 1]) * (z - 0.5)
 
         ans[z < 0 | z > 1] <- 0
         drop(ans)
@@ -128,10 +126,7 @@ liv_utils <- local({
         x <- as.matrix(x)
 
         # Smoothly remains in [0,1] for delta_lambda in [-1,1].
-        drop(
-          z +
-            delta_lambda * tanh(x[, 1]) * z * (1 - z)
-        )
+        drop(z + delta_lambda * tanh(x[, 1]) * z * (1 - z))
       }
     }
 
@@ -270,9 +265,6 @@ liv_utils <- local({
       true_num.out = true.out
       true_den.out = rep(1, length(z.out))
 
-      # One cross-fit and one pseudo-outcome construction for the entire bandwidth
-      # search. This also fixes the prior issue that each candidate h used a new
-      # random split.
       prep = prepare_lp_simu(y=y, a=a, z=z, x=x, muhat=muhat, pihat=pihat,
                              lambdahat=lambdahat, n_pts=n_pts)
 
@@ -373,21 +365,7 @@ liv_utils <- local({
   ######## 3. supplement, Section S5.1 ########
 
   s51 <- quote({
-    # Original active S5.1 functions, preserved from the reorganized source.
-    # Shared kernel and SL.gam.new helpers are supplied by the factory.
-    # smooth_est_simu and dctseff_simu intentionally resolve true.out from the caller.
-    # Unused fitted-nuisance dctseff_plugin is omitted; the active driver never calls it.
-
     rmse = function(true, estimates){
-      # lb = quantile(a, 0.10)
-      # ub = quantile(a, 0.90)
-      #
-      # idx = which(a >= lb & a <= ub)
-      #
-      # true_sub = true[idx]; estimates_sub = estimates[, idx]
-      # a_sub = a[idx]
-
-      # pa = density(a_sub, from = min(a_sub), to = max(a_sub), n = length(a_sub))$y
       sq_errors = sweep(estimates, 2, true, "-")^2
 
       return(mean(sqrt(colMeans(sq_errors))))
@@ -471,7 +449,6 @@ liv_utils <- local({
         res <- estthetah.simu(data, hs[i], a.eval, muhat, lambdahat, kernel_fun)
         mses[i] <- mean((res-true.out)^2)
       }
-      print(which.min(mses))
       h_opt <- hs[which.min(mses)]
       return(estthetah.simu(data, h_opt, a.eval, muhat, lambdahat, kernel_fun))
     }
@@ -559,22 +536,6 @@ liv_utils <- local({
         print(which.min(mses))
         h_opt <- bws[which.min(mses)]
         model_fit <- locpoly(x=test$a, y=pseudo_out, drv=1, bandwidth=h_opt)
-        # res <-
-        # pseudo_out = test$y
-        # lm_dat <- data.frame(out=pseudo_out, a=test$a)
-        # lm_fit <- lm(out~a+I(a^3), data=lm_dat)
-        # locpoly(test$a, pseudo_out, drv = 0, kernel = "normal")
-        # model_fit <- locpol(y~x, data=data.frame(x=test$a, y=pseudo_out))
-
-        # model_fit <- glkerns(x=test$a, y=pseudo_out, deriv=0)
-        # dctseff_fit = lokerns(x=test$a, y=pseudo_out, deriv=0)
-        # res <- approx(model_fit, xout = a)$y
-        # plot(a, true, col='grey', pch=20, cex=0.3, ylab=expression(theta(a)))
-        # points(a, res, col='red',cex=0.3)
-
-        # res <- lpepa(x=test$a, y=pseudo_out, bandwidth=0.8, x.out=a)
-        # plot(a, true, col='grey', pch=20, cex=0.3, ylab=expression(theta(a)))
-        # points(a, res$est, col='red',cex=0.3)
 
         thetahats[split,] = approx(model_fit, xout = a.out, rule=2)$y
       }
@@ -587,15 +548,6 @@ liv_utils <- local({
   ######## 4. supplement, Sections S5.2.1 and S5.2.2 ########
 
   simu34 <- quote({
-    # Original simulation-3/4 function definitions, preserved verbatim.
-    # Package attachments and the shared predict.SL.ranger.mc dispatcher are supplied by liv_utils().
-    # Both simulation scopes use this same module and retain their original driver settings.
-
-    # Same statistical calculations as the preceding simu34 version.
-    # No clipping of finite estimates, standard errors, or LIV denominators.
-
-    ######## 1. data generating processes ########
-
     simulate_data_normal <- function(seed, n,
                                      beta1 = c(0.2, 0.2, 0.3, -0.1),
                                      beta2 = c(0.1, -0.1, 0.1, 0.13),
