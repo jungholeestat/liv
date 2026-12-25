@@ -1,71 +1,49 @@
+# Figure S4. From the repository root, source this file in Figure2.R.
+# The public inputs contain only the values displayed in the two panels.
+local({
+  if (!requireNamespace("ggplot2", quietly = TRUE))
+    stop("Figure S4 requires ggplot2. Please install it before plotting.")
 
-library(ggplot2)
-library(np)
+  input <- file.path("application", "data")
+  paths <- file.path(input, c("Figure-S4a-counts.csv", "Figure-S4b-grid.csv"))
+  if (!all(file.exists(paths)))
+    stop("Run from the liv repository root. Missing: ",
+         paste(paths[!file.exists(paths)], collapse = ", "))
 
-rm(list=ls())
-source("utils/project_paths.R")
-nicu_outdir <- Sys.getenv("NICU_OUTDIR", liv_results("application", "routput"))
-nicu_figdir <- Sys.getenv("NICU_FIGDIR", liv_results("application", "figures"))
+  bars <- utils::read.csv(paths[1])
+  curve <- utils::read.csv(paths[2])
+  stopifnot(
+    identical(names(bars), c("xmin", "xmax", "count")),
+    identical(names(curve), c("z", "density")),
+    nrow(bars) == 48L, nrow(curve) == 200L,
+    all(is.finite(as.matrix(bars))), all(is.finite(as.matrix(curve))),
+    all(bars$xmin < bars$xmax), all(diff(bars$xmin) > 0),
+    all(bars$count >= 0 & bars$count == floor(bars$count)),
+    all(diff(curve$z) > 0), all(curve$density >= 0)
+  )
 
-## ------------------------------------------------------------
-## 1) Conditional density estimation:  pi(z | X)
-##    Using np::npcdens with data-driven bandwidth selection
-## ------------------------------------------------------------
+  # The original 50-bin histogram omitted two bins crossing the axis limits.
+  # Draw the 48 visible rectangles directly to preserve the original counts.
+  p1 <- ggplot2::ggplot(bars) +
+    ggplot2::geom_rect(
+      ggplot2::aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = count),
+      fill = "gray85", colour = "white", linewidth = 0.5
+    ) +
+    ggplot2::geom_vline(xintercept = 0, linewidth = 1) +
+    ggplot2::labs(x = expression(hat(pi)(Z[i]~"|"~bold(X)[i])),
+                  y = "Frequency") +
+    ggplot2::theme_bw() + ggplot2::xlim(0, 0.15)
 
- 
-load(file.path(nicu_outdir, "cdenz.RData"))
- 
-pi_hat <- as.numeric(fitted(cde_fit))  # { \hat pi(Z_i | X_i) }_{i=1}^n
+  # The grid is equally spaced. Its points do not represent individual records.
+  p2 <- ggplot2::ggplot(curve, ggplot2::aes(x = z, y = density)) +
+    ggplot2::geom_line(linewidth = 0.5) +
+    ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+    ggplot2::labs(x = "Travel time differential (Z)", y = "Density") +
+    ggplot2::theme_bw()
 
-df_plot <- data.frame(pi_hat = pi_hat)
-
-p1 <- ggplot(df_plot, aes(x = pi_hat)) +
-  geom_histogram(
-    bins = 50,
-    fill = "gray85",
-    color = "white"
-  ) +
-  geom_vline(
-    xintercept = 0,
-    linewidth = 1
-  ) +
-  labs(x = expression(hat(pi)(Z[i]~"|"~bold(X)[i])),
-    y = "Frequency"
-  ) + theme_bw() + xlim(0, 0.15)
-  
-if (interactive()) print(p1)
-## ------------------------------------------------------------
-## 2) Marginal density estimation of Z
-##    Using np::npudens with data-driven bandwidth selection
-## ------------------------------------------------------------
-
-load(file.path(nicu_outdir, "mdenz.RData"))
-
-## Z-Density-Est.R saves the fitted object but not the data frame it was fitted
-## on.  marg_fit was fitted with trainiseval = TRUE, so its evaluation points ARE
-## the training data and df_full can be recovered from it exactly -- the refit
-## below then reproduces the cached bandwidth (0.9275) to the digit.
-df_full <- data.frame(z = as.numeric(marg_fit$eval[[1]]))
-
-bw_marg <- npudensbw(~ z, data = df_full, bwmethod = "normal-reference")
-
-## Explicit grid control, for a publication-ready line.
-z_grid <- seq(min(df_full$z, na.rm = TRUE), max(df_full$z, na.rm = TRUE), length.out = 200)
-marg_fit_grid <- npudens(bws = bw_marg, edat = data.frame(z = z_grid))
-
-df_marg <- data.frame(
-  z = z_grid,
-  density = as.numeric(fitted(marg_fit_grid))
-)
-
-p2 <- ggplot(df_marg, aes(x = z, y = density)) +
-  geom_line(linewidth = .5) +
-  geom_vline(xintercept = 0, linetype = "dashed") +
-  labs(x = "Travel time differential (Z)",
-    y = "Density"
-  ) + theme_bw()
-
-if (interactive()) print(p2)
-ggsave(file.path(nicu_figdir, "Figure-S4a.pdf"), p1, width = 5, height = 4)
-ggsave(file.path(nicu_figdir, "Figure-S4b.pdf"), p2, width = 5, height = 4)
-
+  out <- Sys.getenv("NICU_FIGDIR", file.path("results", "application", "figures"))
+  if (!dir.exists(out) && !dir.create(out, recursive = TRUE))
+    stop("Cannot create figure directory: ", out)
+  ggplot2::ggsave(file.path(out, "Figure-S4a.pdf"), p1, width = 5, height = 4)
+  ggplot2::ggsave(file.path(out, "Figure-S4b.pdf"), p2, width = 5, height = 4)
+})
