@@ -292,8 +292,8 @@ reproduced without re-running the estimation.
   complier-class-out-eps0.05.RData    combine-comp-class.R       (appendix)
   cdf-threshold.rds                   application/estimation/nicu-threshold.R           application/main/Summarize-Threshold.R
   Bounds-Est.RData                    application/estimation/other/Bounds-Est.R      application/main/MCC-Bounds-InText-Results.R
-  cdenz.RData                         application/estimation/other/Z-Density-Est.R   application/main/Figure-S4.R
-  mdenz.RData                         application/estimation/other/Z-Density-Est.R   application/main/Figure-S4.R
+  Figure-S4a-counts.csv    application/data/    application/main/Figure-S4.R
+  Figure-S4b-grid.csv      application/data/    application/main/Figure-S4.R
 
 The LIV files each hold one estimate object (out.nicu.lp or out.nicu.sm) and a
 top-level z.out. Each estimate object carries est1, est2, liv, sd_error, z.out,
